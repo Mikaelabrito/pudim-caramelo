@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Painel · Pudim &amp; Caramelo</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icone.png">
+<meta name="theme-color" content="#fdf2e2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--car:#8f5e33;--care:#6e4626;--cre:#fdf2e2;--cre2:#f8e4c8;--tx:#3d2a1a;--su:#8a6d52;--li:#ecd6b8;--ok:#1f9d55;--ok2:#e3f6ea;--az:#2a5bd7;--az2:#e6edfc;--ver:#b42318;--ver2:#fde8e6;--am:#a15c00;--am2:#fff1d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cre);color:var(--tx);font-family:"Nunito Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:calc(14px + env(safe-area-inset-top)) 0 calc(86px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px}
+h1{font-family:Fraunces,serif;font-size:24px;color:var(--care)}
+h2{font-family:Fraunces,serif;font-size:19px;color:var(--care);margin:20px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.status{font-size:12px;color:var(--su);font-weight:700;text-align:right}
+.card{background:#fff;border:1px solid var(--li);border-radius:16px;padding:14px;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;text-decoration:none;color:var(--tx);background:#fff;border:1.5px solid var(--li)}
+.btn:disabled{opacity:.5}
+.btn.p{background:var(--car);color:#fff;border-color:var(--car)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.az{background:var(--az);color:#fff;border-color:var(--az)}
+.btn.w{width:100%}
+.btn.sm{padding:7px 10px;font-size:13px;border-radius:10px}
+.btn.ghost{border-color:transparent;background:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;background:#fff;border:1.5px solid var(--li);border-radius:12px;padding:3px;gap:2px;overflow-x:auto}
+.seg button{flex:1;white-space:nowrap;border:0;background:transparent;font:inherit;font-weight:700;font-size:13.5px;padding:8px 10px;border-radius:9px;color:var(--su);cursor:pointer}
+.seg button.sel{background:var(--cre2);color:var(--care)}
+.ped .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ped .nm{font-weight:800;font-size:16px}
+.ped .cod{font-size:12px;color:var(--su);font-weight:700;letter-spacing:.5px}
+.ped .its{margin:8px 0;font-size:14.5px;line-height:1.5}
+.ped .meta{font-size:13px;color:var(--su);line-height:1.5}
+.ped .tot{font-weight:800;font-size:16px;white-space:nowrap}
+.chip{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.c-novo{background:var(--am2);color:var(--am)}
+.c-confirmado{background:var(--az2);color:var(--az)}
+.c-entregue{background:var(--ok2);color:var(--ok)}
+.c-cancelado{background:var(--ver2);color:var(--ver)}
+.c-pago{background:var(--ok2);color:var(--ok)}
+.c-npago{background:#f3ece4;color:var(--su)}
+.ped .acoes{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ped.entregue{opacity:.78}
+.dia{font-weight:800;color:var(--care);font-size:14px;margin:18px 2px 8px;display:flex;justify-content:space-between}
+.dia span{color:var(--su);font-weight:700}
+.vazio{text-align:center;color:var(--su);padding:30px 10px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--li);border-radius:11px;background:#fff;color:var(--tx)}
+input[type=checkbox]{width:auto}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--car)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:#fff;border:1px solid var(--li);border-radius:14px;padding:12px}
+.kpi .l{font-size:12px;color:var(--su);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:21px;font-weight:800;margin-top:3px}
+.kpi .s{font-size:12px;color:var(--su);margin-top:2px}
+.kpi.dest{background:var(--care);color:#fff;border-color:var(--care)}
+.kpi.dest .l,.kpi.dest .s{color:#f6dcc0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--su);text-transform:uppercase;letter-spacing:.4px;padding:6px 4px;border-bottom:1px solid var(--li)}
+td{padding:8px 4px;border-bottom:1px solid #f4e8d6}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.neg{color:var(--ver)}
+.pos{color:var(--ok)}
+.prod-tot{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f4e8d6;font-size:16px}
+.prod-tot b{font-size:24px;color:var(--car)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--li);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.nav .in{max-width:640px;margin:0 auto;display:flex}
+.nav button{flex:1;border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:700;color:var(--su);padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.nav button .i{font-size:21px;line-height:1}
+.nav button.sel{color:var(--care)}
+.fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;border-radius:999px;padding:14px 18px;box-shadow:0 6px 18px rgba(107,48,10,.3)}
+.sheet-bg{position:fixed;inset:0;background:rgba(40,20,5,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--cre);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{font-family:Fraunces,serif;font-size:20px;color:var(--care);margin-bottom:6px}
+.sheet .x{float:right}
+.itemrow{display:grid;grid-template-columns:1fr 70px 90px;gap:6px;align-items:center;margin-top:6px}
+.nota{font-size:12.5px;color:var(--su);margin-top:6px;line-height:1.4}
+.aviso{background:var(--am2);color:var(--am);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;margin-bottom:10px}
+.erro{background:var(--ver2);color:var(--ver);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;margin:8px 0}
+.oculto{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.bar{height:8px;border-radius:4px;background:var(--car);display:inline-block;vertical-align:middle}
+.bar.g{background:#d9a066}
+.login{max-width:360px;margin:12vh auto 0;text-align:center}
+.login img{width:150px;height:150px;border-radius:50%}
+.diaaj{border:1px solid var(--li);border-radius:12px;padding:10px;margin-bottom:8px;background:#fffaf3}
+.chk{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;margin-top:8px}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="telaLogin" class="wrap oculto">
+  <div class="login">
+    <img src="/logo.png" alt="Pudim &amp; Caramelo">
+    <h1 style="margin:10px 0 16px">Painel</h1>
+    <form id="fLogin" class="card" style="text-align:left">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <div id="loginErro" class="erro oculto"></div>
+      <button class="btn p w" style="margin-top:12px" id="btnLogin">Entrar</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="oculto">
+<div class="wrap">
+  <div class="top">
+    <h1 style="display:flex;align-items:center;gap:8px"><img src="/logo.png" alt="" style="width:46px;height:46px;border-radius:50%">Painel</h1>
+    <div><div class="status" id="status">Carregando…</div><button class="btn sm ghost" id="btnSair" style="padding:2px 0;font-size:12px">Sair</button></div>
+  </div>
+  <div id="erroGeral" class="aviso oculto"></div>
+
+  <section id="t-pedidos">
+    <div id="metaBox"></div>
+    <div class="seg" id="filtroPed">
+      <button data-v="abertos" class="sel">A entregar</button>
+      <button data-v="entregue">Entregues</button>
+      <button data-v="cancelado">Cancelados</button>
+      <button data-v="todos">Todos</button>
+    </div>
+    <input id="busca" placeholder="Buscar por nome, código ou telefone" style="margin-top:10px">
+    <div id="listaPed"></div>
+  </section>
+
+  <section id="t-producao" class="oculto">
+    <h2 style="margin-top:4px">O que produzir</h2>
+    <input type="date" id="prodData">
+    <div id="proxDias" class="row" style="margin-top:8px"></div>
+    <div class="card" id="prodTot" style="margin-top:12px"></div>
+    <div id="prodLista"></div>
+  </section>
+
+  <section id="t-gastos" class="oculto">
+    <h2 style="margin-top:4px">Lançar gasto</h2>
+    <div class="card">
+      <div class="g2">
+        <div><label>Data</label><input type="date" id="gData"></div>
+        <div><label>Valor (R$)</label><input id="gValor" inputmode="decimal" placeholder="0,00"></div>
+      </div>
+      <label>Descrição</label><input id="gDesc" placeholder="Ex.: 12 latas de leite condensado">
+      <label>Categoria</label><select id="gCat"></select>
+      <div id="gErro" class="erro oculto"></div>
+      <button class="btn p w" style="margin-top:12px" id="gSalvar">Salvar gasto</button>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:18px">
+      <button class="btn sm" id="gPrev">‹</button><b id="gMesTxt"></b><button class="btn sm" id="gNext">›</button>
+    </div>
+    <div id="gLista" style="margin-top:8px"></div>
+  </section>
+
+  <section id="t-relatorios" class="oculto">
+    <div class="seg" id="perTipo">
+      <button data-v="mes" class="sel">Mês</button><button data-v="sem">Semestre</button><button data-v="ano">Ano</button>
+    </div>
+    <div class="row" style="justify-content:space-between;margin:12px 0">
+      <button class="btn sm" id="rPrev">‹</button><b id="rTxt" style="font-size:17px"></b><button class="btn sm" id="rNext">›</button>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <h2>Pudins vendidos</h2>
+    <div class="card"><table id="tUn"></table></div>
+    <div id="boxMeses"><h2>Mês a mês</h2><div class="card"><table id="tMeses"></table></div></div>
+    <h2>Gastos por categoria</h2>
+    <div class="card"><table id="tCat"></table></div>
+    <h2>Como os clientes conheceram</h2>
+    <div class="card"><table id="tOrig"></table></div>
+    <p class="nota">Faturamento conta os pedidos <b>entregues</b>, pela data do pedido. Gastos contam pela data lançada. Pedidos cancelados ficam de fora.</p>
+  </section>
+
+  <section id="t-ajustes" class="oculto">
+    <h2 style="margin-top:4px">Aviso no topo da página de pedidos</h2>
+    <div class="card"><textarea id="ajAviso" maxlength="400"></textarea></div>
+
+    <h2>Dias de entrega</h2>
+    <p class="nota" style="margin:-4px 0 8px">"Pedidos até" é o último dia para pedir. Com capacidade preenchida, o dia esgota sozinho quando lotar.</p>
+    <div id="ajDatas"></div>
+    <button class="btn w" id="ajNovoDia" style="margin-bottom:6px">＋ Adicionar dia</button>
+
+    <h2>Metas</h2>
+    <div class="card">
+      <div class="g2">
+        <div><label>Pudins no mês</label><input id="ajMetaQ" inputmode="numeric" placeholder="opcional"></div>
+        <div><label>Faturamento no mês (R$)</label><input id="ajMetaV" inputmode="decimal" placeholder="opcional"></div>
+      </div>
+      <p class="nota">As metas de cada data (Natal, Ano Novo) ficam nos dias de entrega, acima.</p>
+    </div>
+
+    <h2>Chave Pix</h2>
+    <div class="card"><input id="ajPix" placeholder="Vai junto nas mensagens de confirmação e cobrança"></div>
+
+    <h2>Produtos e preços</h2>
+    <div class="card" id="ajProd"></div>
+    <h2>Sabores</h2>
+    <div class="card"><label>Um por linha</label><textarea id="ajSab"></textarea></div>
+    <h2>Categorias de gasto</h2>
+    <div class="card"><label>Uma por linha</label><textarea id="ajCat"></textarea></div>
+    <button class="btn p w" id="ajSalvar">Salvar ajustes</button>
+  </section>
+</div>
+
+<button class="btn p fab" id="fab">＋ Pedido</button>
+
+<nav class="nav"><div class="in" id="nav">
+  <button data-t="pedidos" class="sel"><span class="i">📋</span>Pedidos</button>
+  <button data-t="producao"><span class="i">🥣</span>Produção</button>
+  <button data-t="gastos"><span class="i">🧾</span>Gastos</button>
+  <button data-t="relatorios"><span class="i">📊</span>Relatórios</button>
+  <button data-t="ajustes"><span class="i">⚙️</span>Ajustes</button>
+</div></nav>
+</div>
+
+<div id="sheet" class="sheet-bg oculto"><div class="sheet" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STATUS_TXT = { novo: "Novo", confirmado: "Confirmado", entregue: "Entregue", cancelado: "Cancelado" };
+const MESES = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const CANAIS = ["Instagram", "Status do WhatsApp", "Indicação", "Já sou cliente", "Outro"];
+
+let pedidos = [], gastos = [], config = null;
+let aba = "pedidos", filtro = "abertos";
+let gMes = mesAtual();
+let rTipo = "mes", rRef = new Date();
+let vistos = null; // códigos já vistos, para avisar pedido novo
+
+const $ = id => document.getElementById(id);
+const brl = v => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function hojeISO() { return iso(new Date()); }
+function iso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function mesAtual() { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() }; }
+function diaBR(s) {
+  if (!s) return "Sem data";
+  const [y, m, d] = s.split("-").map(Number); const dt = new Date(y, m - 1, d);
+  const sem = dt.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
+  const am = new Date(); am.setDate(am.getDate() + 1);
+  const rel = s === hojeISO() ? " · hoje" : s === iso(am) ? " · amanhã" : "";
+  return `${sem.charAt(0).toUpperCase() + sem.slice(1)}, ${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}${rel}`;
+}
+function num(v) { return Number(String(v).replace(/\s/g, "").replace(/R\$/i, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")) || 0; }
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("show"), 2400); }
+function nomeProd(id) { return ((config?.produtos || []).find(p => p.id === id) || {}).nome || id; }
+function zap(tel) { let d = String(tel || "").replace(/\D/g, ""); if (d.length >= 10 && d.length <= 11) d = "55" + d; return d; }
+const qtdP = p => (p.itens || []).reduce((s, i) => s + (i.qtd || 0), 0);
+
+/* ---------- servidor ---------- */
+async function api(metodo, r, id, corpo) {
+  const url = `/api/admin?r=${r}${id ? "&id=" + encodeURIComponent(id) : ""}`;
+  const res = await fetch(url, { method: metodo, headers: corpo ? { "Content-Type": "application/json" } : {}, body: corpo ? JSON.stringify(corpo) : undefined });
+  const d = await res.json().catch(() => ({}));
+  if (res.status === 401) { mostrarLogin(); throw new Error("Entre de novo"); }
+  if (!res.ok) throw new Error(d.erro || "Erro " + res.status);
+  return d;
+}
+async function recarregar(silencioso) {
+  try {
+    const d = await api("GET", "tudo");
+    pedidos = d.pedidos; gastos = d.gastos; config = d.config;
+    const novos = vistos ? pedidos.filter(p => !vistos.has(p._id) && p.origem === "site") : [];
+    vistos = new Set(pedidos.map(p => p._id));
+    if (novos.length) { toast(`🍮 ${novos.length} pedido${novos.length > 1 ? "s novos" : " novo"}!`); document.title = "🔔 Pedido novo · Painel"; }
+    $("status").textContent = "● Atualizado " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    $("erroGeral").classList.add("oculto");
+    desenhar();
+  } catch (e) {
+    if (e.message === "Entre de novo") return;
+    $("status").textContent = "Sem conexão";
+    if (!silencioso) { $("erroGeral").textContent = "Não consegui carregar os dados: " + e.message; $("erroGeral").classList.remove("oculto"); }
+  }
+}
+function trocaLocal(p) { const i = pedidos.findIndex(x => x._id === p._id); if (i >= 0) pedidos[i] = p; else pedidos.push(p); vistos && vistos.add(p._id); }
+async function salvarPedido(dados, id, msg) {
+  try {
+    const d = id ? await api("PUT", "pedido", id, dados) : await api("POST", "pedido", null, dados);
+    trocaLocal(d.pedido); desenhar(); if (msg) toast(msg); return d.pedido;
+  } catch (e) { toast("Não salvou: " + e.message); return null; }
+}
+async function atualizar(id, mud, msg) {
+  const p = pedidos.find(x => x._id === id); if (!p) return;
+  await salvarPedido({ ...p, ...mud }, id, msg);
+}
+
+/* ---------- login ---------- */
+function mostrarLogin() { $("app").classList.add("oculto"); $("telaLogin").classList.remove("oculto"); setTimeout(() => $("senha").focus(), 50); }
+$("fLogin").onsubmit = async e => {
+  e.preventDefault();
+  $("btnLogin").disabled = true; $("loginErro").classList.add("oculto");
+  try {
+    const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ senha: $("senha").value }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.erro || "Não deu para entrar");
+    $("senha").value = ""; entrarNoApp();
+  } catch (err) { $("loginErro").textContent = err.message; $("loginErro").classList.remove("oculto"); }
+  finally { $("btnLogin").disabled = false; }
+};
+$("btnSair").onclick = async () => { await fetch("/api/login", { method: "DELETE" }); mostrarLogin(); };
+let timer = null;
+function entrarNoApp() {
+  $("telaLogin").classList.add("oculto"); $("app").classList.remove("oculto");
+  recarregar();
+  clearInterval(timer);
+  timer = setInterval(() => { if (!document.hidden && $("sheet").classList.contains("oculto")) recarregar(true); }, 30000);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { document.title = "Painel · Pudim & Caramelo"; if (config) recarregar(true); } });
+
+/* ---------- navegação ---------- */
+$("nav").onclick = e => { const b = e.target.closest("button"); if (!b) return; aba = b.dataset.t; desenhar(); window.scrollTo(0, 0); };
+$("filtroPed").onclick = e => { const b = e.target.closest("button"); if (!b) return; filtro = b.dataset.v; desenhar(); };
+$("busca").oninput = () => desenhar();
+$("fab").onclick = () => abrirNovo();
+
+function desenhar() {
+  if (!config) return;
+  for (const t of ["pedidos", "producao", "gastos", "relatorios", "ajustes"]) $("t-" + t).classList.toggle("oculto", aba !== t);
+  [...$("nav").children].forEach(b => b.classList.toggle("sel", b.dataset.t === aba));
+  [...$("filtroPed").children].forEach(b => b.classList.toggle("sel", b.dataset.v === filtro));
+  $("fab").classList.toggle("oculto", aba !== "pedidos");
+  if (aba === "pedidos") dPedidos();
+  if (aba === "producao") dProducao();
+  if (aba === "gastos") dGastos();
+  if (aba === "relatorios") dRelatorios();
+  if (aba === "ajustes") dAjustes();
+}
+
+/* ---------- PEDIDOS ---------- */
+function cardPedido(p) {
+  const multi = (config.sabores || []).length > 1;
+  const its = (p.itens || []).map(i => `<b>${i.qtd}×</b> ${esc(nomeProd(i.prod))}${multi && i.sabor ? " · " + esc(i.sabor) : ""}`).join("<br>");
+  const st = p.status || "novo";
+  const id = esc(p._id);
+  let principal = "";
+  if (st === "novo") principal = `<button class="btn sm az" onclick="atualizar('${id}',{status:'confirmado'},'Pedido confirmado')">Confirmar</button>`;
+  if (st === "novo" || st === "confirmado") principal += `<button class="btn sm ok" onclick="entregar('${id}')">✓ Entregue</button>`;
+  return `<div class="card ped ${st}">
+    <div class="h">
+      <div><div class="nm">${esc(p.cliente || "Sem nome")}</div><div class="cod">${esc(p.codigo || p._id)}${p.origem === "site" ? " · site" : ""}</div></div>
+      <div style="text-align:right"><div class="tot">${brl(p.total)}</div>
+        <span class="chip c-${st}">${STATUS_TXT[st]}</span>
+        <span class="chip ${p.pago ? "c-pago" : "c-npago"}">${p.pago ? "Pago" : "A pagar"}</span></div>
+    </div>
+    <div class="its">${its}</div>
+    <div class="meta">
+      ${p.tipo === "E" ? "🛵 " + esc(p.endereco || "Entrega") : "🏠 Retirada"}<br>
+      💳 ${esc(p.pagamento || "-")}${p.telefone ? " · 📱 " + esc(p.telefone) : ""}
+      ${p.obs ? "<br>📝 " + esc(p.obs) : ""}
+      ${st === "entregue" && p.entregueEm ? "<br>✅ Entregue em " + new Date(p.entregueEm).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : ""}
+    </div>
+    <div class="acoes">
+      ${principal}
+      <button class="btn sm" onclick="atualizar('${id}',{pago:${!p.pago}},'${p.pago ? "Marcado como a pagar" : "Marcado como pago"}')">${p.pago ? "Desmarcar pago" : "💰 Pago"}</button>
+      ${zap(p.telefone) ? `<button class="btn sm" onclick="mensagens('${id}')">💬 Mensagem</button>` : ""}
+      <button class="btn sm ghost" onclick="menuPedido('${id}')">Mais…</button>
+    </div>
+  </div>`;
+}
+
+function dMeta() {
+  const ini = config.campIni, fim = config.campFim;
+  const v = pedidos.filter(p => p.status !== "cancelado" && p.data >= ini && p.data <= fim);
+  const un = v.reduce((a, p) => a + qtdP(p), 0);
+  const fat = v.reduce((a, p) => a + (p.total || 0), 0);
+  const mp = Number(config.metaPudins) || 0, mv = Number(config.metaValor) || 0;
+  const barra = (x, m) => `<div style="height:10px;background:#f3e6d3;border-radius:6px;overflow:hidden;margin-top:5px"><div style="height:100%;width:${Math.min(100, m ? x / m * 100 : 0)}%;background:var(--car)"></div></div>`;
+  const linha = (rot, x, m, f) => `<div style="margin-top:8px"><div class="row" style="justify-content:space-between"><span style="font-weight:700">${rot}</span><span><b>${f(x)}</b>${m ? " de " + f(m) + " · " + Math.round(x / m * 100) + "%" : ""}</span></div>${m ? barra(x, m) : ""}</div>`;
+  const datas = config.datas || [];
+  const metasDia = datas.filter(d => Number(d.metaValor) > 0);
+  const linhasDia = metasDia.map(d => linha(esc(d.nome), v.filter(p => p.data === d.data).reduce((a, p) => a + (p.total || 0), 0), Number(d.metaValor), brl)).join("");
+  const chips = datas.map(d => {
+    const q = v.filter(p => p.data === d.data).reduce((a, p) => a + qtdP(p), 0);
+    const cap = Number(d.cap) || 0, cheio = d.esgotado || (cap && q >= cap);
+    return `<span class="chip ${cheio ? "c-cancelado" : q ? "c-confirmado" : "c-npago"}" style="text-transform:none;margin:6px 4px 0 0">${esc(d.data.slice(8))}/${esc(d.data.slice(5, 7))}: ${q}${cap ? "/" + cap : ""}${cheio ? " · esgotado" : ""}</span>`;
+  }).join("");
+  $("metaBox").innerHTML = `<div class="card" style="margin-bottom:12px">
+    <div class="row" style="justify-content:space-between"><b style="font-family:Fraunces,serif;font-size:17px;color:var(--care)">🎯 Metas</b>${mp || mv || metasDia.length ? "" : `<button class="btn sm" onclick="aba='ajustes';desenhar()">Definir meta</button>`}</div>
+    ${linhasDia}${linha("Total da campanha · pudins", un, mp, x => x)}${linha("Total da campanha · faturamento", fat, mv, brl)}
+    <div style="margin-top:4px">${chips}</div>
+    <p class="nota" style="margin-top:6px">Pudins por dia de entrega${datas.some(d => d.cap) ? " / capacidade" : ""}.</p></div>`;
+}
+
+function dPedidos() {
+  dMeta();
+  const q = $("busca").value.trim().toLowerCase();
+  const lista = pedidos.filter(p => {
+    const st = p.status || "novo";
+    if (filtro === "abertos" && !(st === "novo" || st === "confirmado")) return false;
+    if (filtro === "entregue" && st !== "entregue") return false;
+    if (filtro === "cancelado" && st !== "cancelado") return false;
+    if (q && !`${p.cliente} ${p.codigo} ${p.telefone}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const asc = filtro === "abertos";
+  lista.sort((a, b) => ((a.data || "") < (b.data || "") ? -1 : (a.data || "") > (b.data || "") ? 1 : 0) * (asc ? 1 : -1));
+  if (!lista.length) {
+    $("listaPed").innerHTML = `<div class="vazio">${pedidos.length ? "Nada por aqui com esse filtro." : "Nenhum pedido ainda.<br>Os pedidos do site aparecem aqui sozinhos. Pedido que chegar por outro caminho: toque em <b>＋ Pedido</b>."}</div>`;
+    return;
+  }
+  let html = "", dia = null;
+  for (const p of lista) {
+    if (p.data !== dia) {
+      dia = p.data;
+      const doDia = lista.filter(x => x.data === dia);
+      html += `<div class="dia">${diaBR(dia)}<span>${doDia.length} pedido${doDia.length > 1 ? "s" : ""} · ${doDia.reduce((a, x) => a + qtdP(x), 0)} pudins</span></div>`;
+    }
+    html += cardPedido(p);
+  }
+  $("listaPed").innerHTML = html;
+}
+
+async function entregar(id) { await atualizar(id, { status: "entregue", entregueEm: new Date().toISOString() }, "Entregue ✓"); }
+
+function msgTextos(p) {
+  const nome = String(p.cliente || "").trim().split(" ")[0];
+  const its = (p.itens || []).map(i => `${i.qtd}x ${nomeProd(i.prod)}`).join(", ");
+  const dia = diaBR(p.data).split(" ·")[0];
+  const pix = config.pix ? `\n\nChave Pix: ${config.pix}` : "";
+  const taxa = p.tipo === "E" && !p.ajuste ? " + taxa de entrega" : "";
+  const ig = config.instagram ? ` Postando, marca o @${config.instagram} que a gente reposta 💛` : "";
+  return [
+    ["✅ Confirmar pedido", `Oi, ${nome}! Seu pedido ${p.codigo || ""} está confirmado 🍮\n\n${its}\nTotal: ${brl(p.total)}${taxa}\n${p.tipo === "E" ? "Entrega" : "Retirada"}: ${dia}${pix}\n\nAgradecemos a confiança! 💛`],
+    ["💰 Cobrar pagamento", `Oi, ${nome}! Passando pra lembrar do pagamento do pedido ${p.codigo || ""}: ${brl(p.total)}.${pix}\n\nQualquer dúvida é só chamar 💛`],
+    ["⏰ Lembrete da véspera", `Oi, ${nome}! Amanhã (${dia}) é o dia do seu pudim 🍮 ${p.tipo === "E" ? "Vamos entregar no endereço combinado. Vai ter alguém pra receber?" : "Qual horário fica melhor pra você retirar?"}`],
+    [p.tipo === "E" ? "🛵 Saiu para entrega" : "🏠 Pronto para retirar", p.tipo === "E" ? `Oi, ${nome}! Seu pudim acabou de sair pra entrega 🛵🍮 Assim que chegar, guarde na geladeira.` : `Oi, ${nome}! Seu pudim está prontinho pra retirada 🍮`],
+    ["💛 Pós-venda", `Oi, ${nome}! E aí, o pudim fez sucesso? 😄 Se puder, manda uma foto ou um comentário — ajuda demais a gente!${ig}`],
+  ];
+}
+function mensagens(id) {
+  const p = pedidos.find(x => x._id === id); if (!p) return;
+  const tel = zap(p.telefone);
+  abrirSheet(`<button class="btn sm x" onclick="fecharSheet()">Fechar</button><h3>Mensagem para ${esc(p.cliente)}</h3>
+    <p class="nota">Abre o WhatsApp com o texto pronto — dá pra mudar antes de enviar.</p>
+    <div style="display:grid;gap:8px;margin-top:14px">
+      ${msgTextos(p).map(([t, m]) => `<a class="btn w" style="justify-content:flex-start" href="https://wa.me/${tel}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${t}</a>`).join("")}
+      <a class="btn w" style="justify-content:flex-start" href="https://wa.me/${tel}" target="_blank" rel="noopener">📱 Só abrir a conversa</a>
+    </div>`);
+}
+
+function menuPedido(id) {
+  const p = pedidos.find(x => x._id === id); if (!p) return;
+  const st = p.status || "novo", i = esc(id);
+  abrirSheet(`<button class="btn sm x" onclick="fecharSheet()">Fechar</button><h3>${esc(p.cliente)}</h3><p class="nota">${esc(p.codigo || id)}</p>
+    <div style="display:grid;gap:8px;margin-top:14px">
+      <button class="btn w" onclick="fecharSheet();abrirNovo('${i}')">✏️ Editar pedido</button>
+      ${st === "entregue" || st === "cancelado" ? `<button class="btn w" onclick="fecharSheet();atualizar('${i}',{status:'confirmado',entregueEm:null},'Pedido reaberto')">↩️ Reabrir (voltar para “a entregar”)</button>` : ""}
+      ${st !== "cancelado" ? `<button class="btn w" onclick="fecharSheet();atualizar('${i}',{status:'cancelado'},'Pedido cancelado')">🚫 Cancelar pedido</button>` : ""}
+      <button class="btn w" style="color:var(--ver)" onclick="confirmarExcluir('${i}')">🗑️ Excluir de vez</button>
+    </div>`);
+}
+function confirmarExcluir(id) {
+  abrirSheet(`<h3>Excluir este pedido?</h3><p class="nota">Ele some também dos relatórios. Se só não vai acontecer, prefira “Cancelar”.</p>
+    <div class="g2" style="margin-top:14px"><button class="btn" onclick="fecharSheet()">Voltar</button>
+    <button class="btn" style="background:var(--ver);color:#fff;border-color:var(--ver)" onclick="excluir('${esc(id)}')">Excluir</button></div>`);
+}
+async function excluir(id) {
+  fecharSheet();
+  try { await api("DELETE", "pedido", id); pedidos = pedidos.filter(p => p._id !== id); desenhar(); toast("Pedido excluído"); }
+  catch (e) { toast("Não excluiu: " + e.message); }
+}
+
+/* ---------- novo / editar ---------- */
+function abrirNovo(editId) {
+  const ed = editId ? pedidos.find(x => x._id === editId) : null;
+  abrirSheet(`<button class="btn sm x" onclick="fecharSheet()">Fechar</button><h3>${ed ? "Editar pedido" : "Novo pedido"}</h3><div id="bxForm"></div>`);
+  formPedido(ed);
+}
+function formPedido(p) {
+  const ed = p && p._id;
+  p = p || { data: hojeISO(), tipo: "E", pagamento: "Pix", itens: [] };
+  const sabs = config.sabores?.length ? config.sabores : ["Tradicional"];
+  const linhas = [];
+  for (const pr of config.produtos) for (const s of sabs) {
+    const it = (p.itens || []).find(i => i.prod === pr.id && (i.sabor || sabs[0]) === s);
+    linhas.push({ prod: pr.id, sabor: s, nome: pr.nome + (sabs.length > 1 ? " · " + s : ""), qtd: it ? it.qtd : 0, preco: it ? it.preco : pr.preco });
+  }
+  for (const i of (p.itens || [])) if (!linhas.some(l => l.prod === i.prod && l.sabor === (i.sabor || sabs[0]))) linhas.push({ prod: i.prod, sabor: i.sabor, nome: nomeProd(i.prod) + (i.sabor ? " · " + i.sabor : ""), qtd: i.qtd, preco: i.preco });
+  $("bxForm").innerHTML = `
+    <label>Cliente</label><input id="fNome" value="${esc(p.cliente)}">
+    <div class="g2"><div><label>Telefone</label><input id="fTel" inputmode="tel" value="${esc(p.telefone)}"></div>
+    <div><label>Data</label><input type="date" id="fData" value="${esc(p.data)}"></div></div>
+    <label>Itens</label>
+    <div class="itemrow nota" style="margin:0"><span></span><span>Qtd</span><span>Preço un.</span></div>
+    ${linhas.map((l, k) => `<div class="itemrow" data-k="${k}"><span style="font-size:14px;font-weight:700">${esc(l.nome)}</span>
+      <input class="fq" inputmode="numeric" value="${l.qtd || ""}" placeholder="0">
+      <input class="fp" inputmode="decimal" value="${String(l.preco).replace(".", ",")}"></div>`).join("")}
+    <div class="g2"><div><label>Receber</label><select id="fTipo"><option value="E">Entrega</option><option value="R">Retirada</option></select></div>
+    <div><label>Pagamento</label><input id="fPag" value="${esc(p.pagamento)}"></div></div>
+    <div id="fEndBx"><label>Endereço</label><textarea id="fEnd" style="min-height:56px">${esc(p.endereco)}</textarea></div>
+    <label>Taxa de entrega / ajuste (R$) <span class="nota">opcional, negativo = desconto</span></label><input id="fAjuste" inputmode="decimal" value="${p.ajuste ? String(p.ajuste).replace(".", ",") : ""}" placeholder="0,00">
+    <label>Observações</label><input id="fObs" value="${esc(p.obs)}">
+    <label>Como conheceu</label><select id="fCanal"><option value="">—</option>${[...new Set([...CANAIS, p.canal].filter(Boolean))].map(c => `<option ${c === p.canal ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fPago" ${p.pago ? "checked" : ""}> Já está pago</label>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><b>Total</b><b id="fTot" style="font-size:20px"></b></div>
+    <div id="fErro" class="erro oculto"></div>
+    <button class="btn p w" style="margin-top:10px" id="fSalvar">${ed ? "Salvar alterações" : "Salvar pedido"}</button>`;
+  $("fTipo").value = p.tipo || "E";
+  const tot = () => {
+    let t = 0; document.querySelectorAll("#bxForm .itemrow[data-k]").forEach(r => t += (parseInt(r.querySelector(".fq").value) || 0) * num(r.querySelector(".fp").value));
+    t += num($("fAjuste").value); $("fTot").textContent = brl(t); return t;
+  };
+  const tipoUI = () => $("fEndBx").classList.toggle("oculto", $("fTipo").value !== "E");
+  $("bxForm").oninput = tot; $("fTipo").onchange = tipoUI; tot(); tipoUI();
+  $("fSalvar").onclick = async () => {
+    const itens = [];
+    document.querySelectorAll("#bxForm .itemrow[data-k]").forEach(r => {
+      const l = linhas[r.dataset.k]; const q = parseInt(r.querySelector(".fq").value) || 0;
+      if (q > 0) itens.push({ prod: l.prod, sabor: l.sabor || "", qtd: q, preco: num(r.querySelector(".fp").value) });
+    });
+    const err = !$("fNome").value.trim() ? "Informe o nome do cliente" : !$("fData").value ? "Informe a data" : !itens.length ? "Coloque a quantidade de pelo menos um pudim" : "";
+    if (err) { $("fErro").textContent = err; $("fErro").classList.remove("oculto"); return; }
+    const dados = {
+      ...(ed ? p : {}),
+      cliente: $("fNome").value.trim(), telefone: $("fTel").value.trim(), data: $("fData").value,
+      tipo: $("fTipo").value, endereco: $("fTipo").value === "E" ? $("fEnd").value.trim() : "",
+      pagamento: $("fPag").value.trim(), obs: $("fObs").value.trim(), canal: $("fCanal").value,
+      itens, ajuste: num($("fAjuste").value), pago: $("fPago").checked,
+      status: ed ? (p.status || "novo") : "confirmado", origem: ed ? p.origem : "manual",
+    };
+    $("fSalvar").disabled = true;
+    const ok = await salvarPedido(dados, ed ? p._id : null, ed ? "Pedido atualizado" : "Pedido salvo ✓");
+    $("fSalvar").disabled = false;
+    if (ok) { fecharSheet(); if (!ed) { filtro = "abertos"; aba = "pedidos"; desenhar(); } }
+  };
+}
+
+function abrirSheet(html) { $("sheetIn").innerHTML = html; $("sheet").classList.remove("oculto"); document.body.style.overflow = "hidden"; }
+function fecharSheet() { $("sheet").classList.add("oculto"); document.body.style.overflow = ""; }
+$("sheet").onclick = e => { if (e.target === $("sheet")) fecharSheet(); };
+
+/* ---------- PRODUÇÃO ---------- */
+let prodData = hojeISO();
+$("prodData").onchange = () => { prodData = $("prodData").value; dProducao(); };
+function dProducao() {
+  $("prodData").value = prodData;
+  const abertos = pedidos.filter(p => p.status !== "cancelado" && p.status !== "entregue" && p.data >= hojeISO());
+  const dias = [...new Set(abertos.map(p => p.data))].sort().slice(0, 8);
+  $("proxDias").innerHTML = dias.length ? dias.map(d => `<button class="btn sm ${d === prodData ? "p" : ""}" onclick="prodData='${esc(d)}';dProducao()">${diaBR(d).split(" ·")[0]} (${abertos.filter(p => p.data === d).length})</button>`).join("") : `<span class="nota">Nenhum pedido em aberto pros próximos dias.</span>`;
+  const doDia = pedidos.filter(p => p.data === prodData && p.status !== "cancelado");
+  const soma = {};
+  for (const p of doDia) for (const i of p.itens || []) { const k = nomeProd(i.prod) + (i.sabor && (config.sabores || []).length > 1 ? " · " + i.sabor : ""); soma[k] = (soma[k] || 0) + i.qtd; }
+  const entregues = doDia.filter(p => p.status === "entregue").length;
+  $("prodTot").innerHTML = doDia.length
+    ? `<div class="nota" style="margin:0 0 4px">${diaBR(prodData)} · ${doDia.length} pedido${doDia.length > 1 ? "s" : ""} · ${entregues} entregue${entregues === 1 ? "" : "s"}</div>` +
+      Object.entries(soma).map(([k, v]) => `<div class="prod-tot"><span>${esc(k)}</span><b>${v}</b></div>`).join("") +
+      `<div class="prod-tot" style="border:0"><span>Total a receber no dia</span><span style="font-weight:800">${brl(doDia.reduce((a, p) => a + (p.total || 0), 0))}</span></div>`
+    : `<div class="vazio" style="padding:14px">Sem pedidos para ${diaBR(prodData)}.</div>`;
+  $("prodLista").innerHTML = doDia.sort((a, b) => (a.status === "entregue") - (b.status === "entregue")).map(cardPedido).join("");
+}
+
+/* ---------- GASTOS ---------- */
+$("gData").value = hojeISO();
+$("gPrev").onclick = () => { gMes.m--; if (gMes.m < 0) { gMes.m = 11; gMes.y--; } dGastos(); };
+$("gNext").onclick = () => { gMes.m++; if (gMes.m > 11) { gMes.m = 0; gMes.y++; } dGastos(); };
+$("gSalvar").onclick = async () => {
+  const v = num($("gValor").value), d = $("gDesc").value.trim(), dt = $("gData").value;
+  const err = !dt ? "Informe a data" : !(v > 0) ? "Informe o valor" : !d ? "Descreva o gasto" : "";
+  $("gErro").textContent = err; $("gErro").classList.toggle("oculto", !err); if (err) return;
+  $("gSalvar").disabled = true;
+  try {
+    const r = await api("POST", "gasto", null, { data: dt, valor: v, descricao: d, categoria: $("gCat").value });
+    gastos.push(r.gasto); toast("Gasto salvo ✓");
+    $("gValor").value = ""; $("gDesc").value = ""; const [y, m] = dt.split("-").map(Number); gMes = { y, m: m - 1 }; dGastos();
+  } catch (e) { toast("Não salvou: " + e.message); }
+  finally { $("gSalvar").disabled = false; }
+};
+function dGastos() {
+  const cats = config.categorias || [];
+  const atual = $("gCat").value;
+  $("gCat").innerHTML = cats.map(c => `<option>${esc(c)}</option>`).join("");
+  if (cats.includes(atual)) $("gCat").value = atual;
+  $("gMesTxt").textContent = `${MESES[gMes.m]} ${gMes.y}`;
+  const pref = `${gMes.y}-${String(gMes.m + 1).padStart(2, "0")}`;
+  const l = gastos.filter(g => (g.data || "").startsWith(pref)).sort((a, b) => (a.data < b.data ? 1 : -1));
+  const tot = l.reduce((a, g) => a + (g.valor || 0), 0);
+  $("gLista").innerHTML = l.length
+    ? `<div class="card"><table><tr><th>Dia</th><th>Descrição</th><th class="n">Valor</th><th></th></tr>
+      ${l.map(g => `<tr><td>${esc(g.data.slice(8))}/${esc(g.data.slice(5, 7))}</td><td>${esc(g.descricao)}<div class="nota" style="margin:0">${esc(g.categoria)}</div></td><td class="n">${brl(g.valor)}</td>
+      <td class="n"><button class="btn sm ghost" onclick="excluirGasto('${esc(g._id)}')">✕</button></td></tr>`).join("")}
+      <tr><td></td><td><b>Total do mês</b></td><td class="n"><b>${brl(tot)}</b></td><td></td></tr></table></div>`
+    : `<div class="vazio">Nenhum gasto lançado em ${MESES[gMes.m]}.</div>`;
+}
+function excluirGasto(id) {
+  const g = gastos.find(x => x._id === id); if (!g) return;
+  abrirSheet(`<h3>Apagar este gasto?</h3><p class="nota">${esc(g.descricao)} · ${brl(g.valor)}</p>
+    <div class="g2" style="margin-top:14px"><button class="btn" onclick="fecharSheet()">Voltar</button>
+    <button class="btn" style="background:var(--ver);color:#fff;border-color:var(--ver)" onclick="apagarGasto('${esc(id)}')">Apagar</button></div>`);
+}
+async function apagarGasto(id) {
+  fecharSheet();
+  try { await api("DELETE", "gasto", id); gastos = gastos.filter(g => g._id !== id); dGastos(); toast("Gasto apagado"); }
+  catch (e) { toast("Não apagou: " + e.message); }
+}
+
+/* ---------- RELATÓRIOS ---------- */
+$("perTipo").onclick = e => { const b = e.target.closest("button"); if (!b) return; rTipo = b.dataset.v; dRelatorios(); };
+$("rPrev").onclick = () => mover(-1); $("rNext").onclick = () => mover(1);
+function mover(d) {
+  const r = new Date(rRef.getFullYear(), rRef.getMonth(), 1);
+  if (rTipo === "mes") r.setMonth(r.getMonth() + d);
+  if (rTipo === "sem") r.setMonth(r.getMonth() + 6 * d);
+  if (rTipo === "ano") r.setFullYear(r.getFullYear() + d);
+  rRef = r; dRelatorios();
+}
+function periodo() {
+  const y = rRef.getFullYear(), m = rRef.getMonth();
+  if (rTipo === "mes") return { ini: new Date(y, m, 1), fim: new Date(y, m + 1, 0), txt: `${MESES[m]} ${y}`, meses: [[y, m]] };
+  if (rTipo === "sem") { const s = m < 6 ? 0 : 6; return { ini: new Date(y, s, 1), fim: new Date(y, s + 6, 0), txt: `${s ? "2º" : "1º"} semestre ${y}`, meses: [0, 1, 2, 3, 4, 5].map(k => [y, s + k]) }; }
+  return { ini: new Date(y, 0, 1), fim: new Date(y, 11, 31), txt: `${y}`, meses: [...Array(12)].map((_, k) => [y, k]) };
+}
+function dRelatorios() {
+  [...$("perTipo").children].forEach(b => b.classList.toggle("sel", b.dataset.v === rTipo));
+  const P = periodo(); $("rTxt").textContent = P.txt;
+  const a = iso(P.ini), b = iso(P.fim);
+  const ent = pedidos.filter(p => p.status === "entregue" && p.data >= a && p.data <= b);
+  const abertos = pedidos.filter(p => (p.status === "novo" || p.status === "confirmado") && p.data >= a && p.data <= b);
+  const gs = gastos.filter(g => g.data >= a && g.data <= b);
+  const fat = ent.reduce((s, p) => s + (p.total || 0), 0);
+  const gas = gs.reduce((s, g) => s + (g.valor || 0), 0);
+  const luc = fat - gas;
+  const aReceber = ent.filter(p => !p.pago).reduce((s, p) => s + (p.total || 0), 0);
+  const un = ent.reduce((s, p) => s + qtdP(p), 0);
+  $("kpis").innerHTML = `
+    <div class="kpi dest" style="grid-column:1/-1"><div class="l">Lucro</div><div class="v">${brl(luc)}</div><div class="s">${fat ? "Margem " + Math.round(luc / fat * 100) + "%" : "Sem vendas entregues no período"}</div></div>
+    <div class="kpi"><div class="l">Faturamento</div><div class="v pos">${brl(fat)}</div><div class="s">${ent.length} pedido${ent.length === 1 ? "" : "s"} entregue${ent.length === 1 ? "" : "s"}</div></div>
+    <div class="kpi"><div class="l">Gastos</div><div class="v neg">${brl(gas)}</div><div class="s">${gs.length} lançamento${gs.length === 1 ? "" : "s"}</div></div>
+    <div class="kpi"><div class="l">Pudins vendidos</div><div class="v">${un}</div><div class="s">Ticket médio ${brl(ent.length ? fat / ent.length : 0)}</div></div>
+    <div class="kpi"><div class="l">Falta receber</div><div class="v">${brl(aReceber)}</div><div class="s">${abertos.length} pedido${abertos.length === 1 ? "" : "s"} ainda a entregar (${brl(abertos.reduce((s, p) => s + (p.total || 0), 0))})</div></div>`;
+  const porProd = {};
+  for (const p of ent) for (const i of p.itens || []) { const k = nomeProd(i.prod); porProd[k] = porProd[k] || { q: 0, v: 0 }; porProd[k].q += i.qtd; porProd[k].v += i.qtd * i.preco; }
+  const ordem = Object.entries(porProd).sort((x, y) => y[1].q - x[1].q);
+  $("tUn").innerHTML = ordem.length ? `<tr><th>Tamanho</th><th class="n">Qtd</th><th class="n">Valor</th></tr>` + ordem.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n"><b>${v.q}</b></td><td class="n">${brl(v.v)}</td></tr>`).join("") : `<tr><td class="nota">Nenhum pudim entregue no período.</td></tr>`;
+  $("boxMeses").classList.toggle("oculto", rTipo === "mes");
+  if (rTipo !== "mes") {
+    const lin = P.meses.map(([y, m]) => {
+      const pre = `${y}-${String(m + 1).padStart(2, "0")}`;
+      const f = ent.filter(p => p.data.startsWith(pre)).reduce((s, p) => s + (p.total || 0), 0);
+      const g = gs.filter(x => x.data.startsWith(pre)).reduce((s, x) => s + (x.valor || 0), 0);
+      return { m, f, g, l: f - g };
+    });
+    const mx = Math.max(1, ...lin.map(x => Math.max(x.f, x.g)));
+    $("tMeses").innerHTML = `<tr><th>Mês</th><th></th><th class="n">Vendas</th><th class="n">Gastos</th><th class="n">Lucro</th></tr>` +
+      lin.map(x => `<tr><td>${MESES[x.m]}</td><td style="width:22%"><span class="bar" style="width:${x.f / mx * 100}%"></span><br><span class="bar g" style="width:${x.g / mx * 100}%"></span></td>
+      <td class="n">${brl(x.f)}</td><td class="n">${brl(x.g)}</td><td class="n ${x.l < 0 ? "neg" : ""}"><b>${brl(x.l)}</b></td></tr>`).join("") +
+      `<tr><td colspan="5" class="nota"><span class="bar" style="width:14px"></span> vendas &nbsp; <span class="bar g" style="width:14px"></span> gastos</td></tr>`;
+  }
+  const pc = {}; for (const g of gs) pc[g.categoria || "Outros"] = (pc[g.categoria || "Outros"] || 0) + (g.valor || 0);
+  const oc = Object.entries(pc).sort((x, y) => y[1] - x[1]);
+  $("tCat").innerHTML = oc.length ? oc.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${brl(v)}</td><td class="n nota">${Math.round(v / gas * 100)}%</td></tr>`).join("") : `<tr><td class="nota">Nenhum gasto no período.</td></tr>`;
+  const po = {}; for (const p of [...ent, ...abertos]) { const k = p.canal || "Não informado"; po[k] = (po[k] || 0) + 1; }
+  const oo = Object.entries(po).sort((x, y) => y[1] - x[1]); const nPo = ent.length + abertos.length;
+  $("tOrig").innerHTML = oo.length ? oo.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n"><b>${v}</b> pedido${v > 1 ? "s" : ""}</td><td class="n nota">${Math.round(v / nPo * 100)}%</td></tr>`).join("") : `<tr><td class="nota">Nenhum pedido no período.</td></tr>`;
+}
+
+/* ---------- AJUSTES ---------- */
+let ajDatas = null;
+function linhaDia(d, k) {
+  return `<div class="diaaj" data-k="${k}">
+    <div class="g2"><div><label style="margin-top:0">Dia de entrega</label><input type="date" class="dD" value="${esc(d.data)}"></div>
+    <div><label style="margin-top:0">Pedidos até</label><input type="date" class="dA" value="${esc(d.ate)}"></div></div>
+    <label>Nome que aparece na página</label><input class="dN" value="${esc(d.nome)}">
+    <div class="g2"><div><label>Capacidade (pudins)</label><input class="dC" inputmode="numeric" placeholder="sem limite" value="${d.cap || ""}"></div>
+    <div><label>Meta (R$)</label><input class="dM" inputmode="decimal" placeholder="—" value="${d.metaValor ? String(d.metaValor).replace(".", ",") : ""}"></div></div>
+    <label class="chk"><input type="checkbox" class="dP" ${d.mostrarPrazo ? "checked" : ""}> Mostrar "peça até" na página</label>
+    <label class="chk"><input type="checkbox" class="dE" ${d.esgotado ? "checked" : ""}> Esgotado (fechar este dia)</label>
+    <button class="btn sm ghost" style="color:var(--ver);margin-top:6px" onclick="removerDia(${k})">Remover dia</button>
+  </div>`;
+}
+function lerDatas() {
+  return [...document.querySelectorAll("#ajDatas .diaaj")].map(r => ({
+    data: r.querySelector(".dD").value, ate: r.querySelector(".dA").value || r.querySelector(".dD").value,
+    nome: r.querySelector(".dN").value.trim(), cap: parseInt(r.querySelector(".dC").value) || 0,
+    metaValor: num(r.querySelector(".dM").value), mostrarPrazo: r.querySelector(".dP").checked, esgotado: r.querySelector(".dE").checked,
+  }));
+}
+function desenharDatas() { $("ajDatas").innerHTML = ajDatas.map(linhaDia).join(""); }
+function removerDia(k) { ajDatas = lerDatas(); ajDatas.splice(k, 1); desenharDatas(); }
+$("ajNovoDia").onclick = () => { ajDatas = lerDatas(); ajDatas.push({ data: "", ate: "", nome: "", cap: 0, metaValor: 0, mostrarPrazo: false, esgotado: false }); desenharDatas(); };
+
+let ajDesenhado = false;
+function dAjustes() {
+  if (ajDesenhado && document.activeElement && $("t-ajustes").contains(document.activeElement)) return;
+  ajDesenhado = true;
+  $("ajAviso").value = config.aviso || "";
+  ajDatas = (config.datas || []).map(d => ({ ...d })); desenharDatas();
+  $("ajMetaQ").value = config.metaPudins || "";
+  $("ajMetaV").value = config.metaValor ? String(config.metaValor).replace(".", ",") : "";
+  $("ajPix").value = config.pix || "";
+  $("ajProd").innerHTML = config.produtos.map((p, k) => `<div class="g2" data-k="${k}" style="margin-bottom:8px">
+    <div><label>${k === 0 ? "Nome" : ""}</label><input class="an" value="${esc(p.nome)}"></div>
+    <div><label>${k === 0 ? "Preço (R$)" : ""}</label><input class="ap" inputmode="decimal" value="${String(p.preco).replace(".", ",")}"></div></div>`).join("");
+  $("ajSab").value = (config.sabores || []).join("\n");
+  $("ajCat").value = (config.categorias || []).join("\n");
+}
+$("ajSalvar").onclick = async () => {
+  const datas = lerDatas().filter(d => d.data);
+  const produtos = config.produtos.map((p, k) => { const r = document.querySelector(`#ajProd [data-k="${k}"]`); return { id: p.id, nome: r.querySelector(".an").value.trim() || p.nome, preco: num(r.querySelector(".ap").value) }; });
+  const corpo = {
+    aviso: $("ajAviso").value.trim(), datas, produtos, pix: $("ajPix").value.trim(),
+    metaPudins: parseInt($("ajMetaQ").value) || 0, metaValor: num($("ajMetaV").value),
+    sabores: $("ajSab").value.split("\n").map(s => s.trim()).filter(Boolean),
+    categorias: $("ajCat").value.split("\n").map(s => s.trim()).filter(Boolean),
+  };
+  $("ajSalvar").disabled = true;
+  try { const r = await api("PUT", "config", null, corpo); config = r.config; ajDesenhado = false; toast("Ajustes salvos ✓"); dAjustes(); }
+  catch (e) { toast("Não salvou: " + e.message); }
+  finally { $("ajSalvar").disabled = false; }
+};
+
+/* ---------- início ---------- */
+(async () => {
+  try {
+    const r = await fetch("/api/login");
+    const d = await r.json();
+    if (d.logado) entrarNoApp(); else mostrarLogin();
+  } catch { mostrarLogin(); }
+})();
+</script>
+</body>
+</html>
