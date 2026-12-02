@@ -1,0 +1,13 @@
+{
+  "name": "pudim-caramelo",
+  "private": true,
+  "type": "module",
+  "description": "Pedidos e painel do Pudim & Caramelo (Vercel + MongoDB)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node scripts/testar.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.10.0"
+  }
+}

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pudim &amp; Caramelo · Faça seu pedido</title>
+<meta name="description" content="Pudim lisinho, cremoso e feito com carinho. Encomendas de Natal e Ano Novo abertas!">
+<meta name="theme-color" content="#fdf2e2">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icone.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pudimcaramelo.com.br/">
+<meta property="og:title" content="Pudim &amp; Caramelo · Faça seu pedido 🍮">
+<meta property="og:description" content="Pudim lisinho, cremoso e feito com carinho. Encomendas de Natal e Ano Novo abertas!">
+<meta property="og:image" content="https://pudimcaramelo.com.br/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--caramelo:#8f5e33;--caramelo-esc:#6e4626;--creme:#fdf2e2;--creme2:#f8e4c8;--texto:#3d2a1a;--suave:#8a6d52;--linha:#ecd6b8;--verde:#1f9d55;--raio:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--creme);color:var(--texto);font-family:"Nunito Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+header{padding:calc(18px + env(safe-area-inset-top)) 0 10px;text-align:center}
+.logo{width:190px;height:190px;display:block;margin:-10px auto -14px;border-radius:50%;object-fit:cover}
+h1{font-family:Fraunces,serif;font-size:32px;line-height:1.1;color:var(--caramelo-esc)}
+.slogan{color:var(--suave);margin-top:6px;font-size:15px}
+.aviso{margin:16px 0 4px;background:var(--creme2);border:1px dashed #e2bd8a;border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.4}
+h2{font-family:Fraunces,serif;font-size:21px;color:var(--caramelo-esc);margin:26px 0 12px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:16px;margin-bottom:12px;box-shadow:0 2px 0 rgba(154,74,18,.06)}
+.prod{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}
+.prod svg{width:64px;height:64px}
+.prod h3{font-size:17px;font-weight:800}
+.prod .desc{font-size:13.5px;color:var(--suave);margin:2px 0 6px;line-height:1.35}
+.preco{font-weight:800;color:var(--caramelo)}
+.serve{font-size:12px;color:var(--suave);font-weight:600;margin-left:6px}
+.linha-qtd{display:flex;justify-content:flex-end;margin-top:10px}
+.step{display:flex;align-items:center;border:1.5px solid var(--linha);border-radius:999px;overflow:hidden;background:var(--creme)}
+.step button{width:40px;height:38px;border:0;background:transparent;font-size:22px;font-weight:700;color:var(--caramelo);cursor:pointer}
+.step button:disabled{opacity:.3}
+.step span{min-width:30px;text-align:center;font-weight:800;font-size:16px}
+.step.on{border-color:var(--caramelo);background:#fff3e2}
+label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
+label small{font-weight:600;color:var(--suave)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;color:var(--texto)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--caramelo)}
+textarea{min-height:70px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:90px;padding:11px 10px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;font:inherit;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer}
+.seg button.sel{border-color:var(--caramelo);background:#fff3e2;color:var(--caramelo-esc)}
+.erro{color:#b42318;font-size:13px;font-weight:700;margin-top:6px;display:none}
+.erro.show{display:block}
+.falha{background:#fde8e6;color:#b42318;border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;margin:10px 0;display:none}
+.falha.show{display:block}
+.resumo .item{display:flex;justify-content:space-between;font-size:15px;padding:5px 0}
+.resumo .tot{border-top:1px dashed var(--linha);margin-top:8px;padding-top:10px;font-weight:800;font-size:18px}
+.nota{font-size:12.5px;color:var(--suave);margin-top:8px;line-height:1.4}
+.barra{position:fixed;left:0;right:0;bottom:0;background:rgba(255,248,238,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linha);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.barra .in{max-width:520px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.barra .info{flex:1;line-height:1.15}
+.barra .info b{font-size:19px;display:block}
+.barra .info span{font-size:13px;color:var(--suave)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:15px 20px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.btn-cara{background:var(--caramelo);color:#fff}
+.btn-cara:disabled{opacity:.4}
+.btn-env{background:var(--caramelo);color:#fff;width:100%;font-size:17px;padding:17px}
+.btn-env:disabled{opacity:.6}
+.btn-sec{background:#fff;color:var(--caramelo-esc);border:1.5px solid var(--linha);width:100%;margin-top:10px}
+.oculto{display:none!important}
+.ok{text-align:center;padding:26px 8px}
+.ok .big{font-size:52px}
+.ok h2{margin:8px 0}
+.ok p{color:var(--suave);line-height:1.45}
+.codigo{display:inline-block;margin:12px 0;background:#fff3e2;border:1.5px dashed var(--caramelo);padding:8px 16px;border-radius:12px;font-weight:800;letter-spacing:1px;color:var(--caramelo-esc)}
+footer{text-align:center;color:var(--suave);font-size:13px;margin:30px 0 10px}
+footer a{color:var(--caramelo);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="/logo.png" alt="Pudim &amp; Caramelo" width="190" height="190">
+    <p class="slogan" id="slogan"></p>
+    <div class="aviso" id="aviso"></div>
+  </header>
+
+  <p class="nota" id="carregando" style="text-align:center">Carregando…</p>
+  <div class="falha" id="falhaCfg"></div>
+  <section id="passo1" class="oculto">
+    <h2>Escolha seus pudins</h2>
+    <div id="produtos"></div>
+  </section>
+
+  <section id="passo2" class="oculto">
+    <h2>Seu pedido</h2>
+    <div class="card resumo" id="resumo"></div>
+    <button class="btn btn-sec" style="margin:0 0 6px" onclick="irPara(1)">← Alterar pudins</button>
+
+    <h2>Para quando?</h2>
+    <div class="card">
+      <label for="data">Dia de entrega ou retirada</label>
+      <select id="data"></select>
+      <p class="nota" id="outroDia"></p>
+      <div class="erro" id="e-data"></div>
+
+      <label>Como prefere receber?</label>
+      <div class="seg" id="tipoSeg"></div>
+
+      <div id="endBox">
+        <label for="endereco">Endereço de entrega</label>
+        <textarea id="endereco" maxlength="300" placeholder="Rua, número, bairro, complemento / ponto de referência"></textarea>
+        <div class="erro" id="e-end">Informe o endereço</div>
+        <p class="nota" id="taxaTxt"></p>
+      </div>
+      <p class="nota" id="retiradaTxt"></p>
+    </div>
+
+    <h2>Seus dados</h2>
+    <div class="card">
+      <label for="nome">Nome</label>
+      <input id="nome" maxlength="80" autocomplete="name" placeholder="Como podemos te chamar?">
+      <div class="erro" id="e-nome">Informe seu nome</div>
+
+      <label for="tel">WhatsApp</label>
+      <input id="tel" maxlength="30" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000">
+      <div class="erro" id="e-tel">Informe um telefone com DDD</div>
+
+      <label>Forma de pagamento</label>
+      <div class="seg" id="pagSeg"></div>
+
+      <label>Como conheceu a gente? <small>(opcional)</small></label>
+      <div class="seg" id="origSeg"></div>
+
+      <label for="obs">Observações <small>(opcional)</small></label>
+      <textarea id="obs" maxlength="300" placeholder="Ex.: é presente, horário preferido…"></textarea>
+      <input id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    </div>
+
+    <div class="falha" id="falha"></div>
+    <button class="btn btn-env" id="btnEnviar">Enviar pedido</button>
+    <p class="nota" style="text-align:center">A gente te chama no WhatsApp para confirmar o pedido e o pagamento. 💛</p>
+  </section>
+
+  <section id="passo3" class="oculto">
+    <div class="ok">
+      <div class="big">🍮</div>
+      <h2>Pedido recebido!</h2>
+      <p>Obrigado! Já recebemos seu pedido. Em breve a gente te chama no WhatsApp para confirmar. Guarde o código:</p>
+      <div class="codigo" id="codigoOk"></div>
+      <a class="btn btn-sec" id="btnZap" href="#" target="_blank" rel="noopener">Falar com a gente no WhatsApp</a>
+      <button class="btn btn-sec" onclick="novoPedido()">Fazer outro pedido</button>
+    </div>
+  </section>
+
+  <footer id="rodape"></footer>
+</div>
+
+<div class="barra oculto" id="barra">
+  <div class="in">
+    <div class="info"><b id="barTotal">R$ 0,00</b><span id="barQtd">Nenhum pudim escolhido</span></div>
+    <button class="btn btn-cara" id="btnContinuar" disabled onclick="irPara(2)">Continuar</button>
+  </div>
+</div>
+
+<script>
+/* Produtos, preços, dias e textos vêm do servidor (editáveis em pudimcaramelo.com.br/painel → Ajustes). */
+let CONFIG = null;
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const carrinho = {};
+let tipo = "E", pagamento = "", origem = "", enviando = false;
+
+function pudimSVG(s) {
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#f8e4c8"/>
+  <g transform="translate(32 40) scale(${s}) translate(-32 -40)" fill="none" stroke="#9a6a3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 47 Q14 51 32 51 Q50 51 54 47 Q50 44 46 45"/>
+  <path d="M16 46 L19 25 Q32 21 45 25 L48 46 Q32 50 16 46Z" fill="#fdf2e2"/>
+  <ellipse cx="32" cy="25" rx="13" ry="3.4" fill="#e9c79e"/>
+  <ellipse cx="32" cy="25" rx="4" ry="1.1"/>
+  <path d="M19.5 27 Q20 33 22 31 Q23 28 25 34 Q27 37 28 30 Q30 27 33 33 Q35 36 36 29 Q38 27 40 32 Q42 34 43 28 Q44.5 27 44.5 26"/></g></svg>`;
+}
+const curto = s => s.slice(8) + "/" + s.slice(5, 7);
+const zapNum = () => String(CONFIG.whatsapp || "").replace(/\D/g, "");
+
+async function carregar() {
+  try {
+    const r = await fetch("/api/publico", { cache: "no-store" });
+    if (!r.ok) throw new Error();
+    CONFIG = await r.json();
+    pagamento = CONFIG.pagamentos[0];
+    render();
+    $("carregando").classList.add("oculto");
+    $("passo1").classList.remove("oculto");
+    $("barra").classList.remove("oculto");
+  } catch {
+    $("carregando").classList.add("oculto");
+    $("falhaCfg").innerHTML = `Não conseguimos carregar a página agora. Tente de novo em instantes ou <a href="https://wa.me/5561982533178" style="color:inherit">fale com a gente no WhatsApp</a>.`;
+    $("falhaCfg").classList.add("show");
+  }
+}
+
+function render() {
+  $("slogan").textContent = CONFIG.slogan || "";
+  $("aviso").textContent = CONFIG.aviso || "";
+  $("aviso").classList.toggle("oculto", !CONFIG.aviso);
+  const escalas = [0.62, 0.8, 1];
+  $("produtos").innerHTML = CONFIG.produtos.map((p, i) => `
+    <div class="card prod">${pudimSVG(escalas[i] ?? 1)}
+      <div><h3>${esc(p.nome)}</h3><div class="desc">${esc(p.desc)}</div>
+        <div><span class="preco">${brl(p.preco)}</span><span class="serve">· ${esc(p.serve)}</span></div>
+        <div class="linha-qtd"><div class="step" data-k="${esc(p.id)}">
+          <button aria-label="Menos" data-d="-1">−</button><span>0</span>
+          <button aria-label="Mais" data-d="1">+</button></div></div>
+      </div></div>`).join("");
+  $("produtos").onclick = e => {
+    const b = e.target.closest("button[data-d]"); if (!b) return;
+    mudar(b.closest(".step").dataset.k, Number(b.dataset.d));
+  };
+
+  const hoje = CONFIG.hoje;
+  const futuras = CONFIG.datas.filter(x => hoje < x.data);
+  const abertas = futuras.filter(x => !x.esgotado && hoje <= x.ate);
+  $("data").innerHTML = `<option value="">${abertas.length ? "Escolha o dia" : "Pedidos encerrados no momento"}</option>` + futuras.map(x => {
+    const enc = hoje > x.ate;
+    return `<option value="${esc(x.data)}" ${x.esgotado || enc ? "disabled" : ""}>${esc(x.nome)}${x.esgotado ? " — esgotado" : enc ? " — pedidos encerrados" : x.mostrarPrazo ? " — peça até " + curto(x.ate) : ""}</option>`;
+  }).join("");
+  const txtOutro = encodeURIComponent("Olá! Queria encomendar pudim para outra data. Dá pra combinar?");
+  $("outroDia").innerHTML = `Precisa em outro dia? <a href="https://wa.me/${zapNum()}?text=${txtOutro}" target="_blank" rel="noopener" style="color:var(--caramelo);font-weight:800">Fale com a gente</a> pra combinar.`;
+
+  seg("tipoSeg", [["E", "🛵 Entrega"], ["R", "🏠 Retirar"]], v => tipo = v);
+  seg("pagSeg", CONFIG.pagamentos.map(p => [p, p]), v => pagamento = v);
+  seg("origSeg", CONFIG.origens.map(p => [p, p]), v => origem = origem === v ? "" : v);
+  $("taxaTxt").textContent = CONFIG.taxaEntregaTexto || "";
+  const ig = String(CONFIG.instagram || "").replace(/[^\w.]/g, "");
+  $("rodape").innerHTML = ig ? `Siga a gente: <a href="https://instagram.com/${ig}" target="_blank" rel="noopener">@${ig}</a>` : "";
+  $("btnZap").href = `https://wa.me/${zapNum()}`;
+  atualizaSeg();
+}
+function seg(id, opcoes, set) {
+  $(id).innerHTML = opcoes.map(([v, t]) => `<button type="button" data-v="${esc(v)}">${esc(t)}</button>`).join("");
+  $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; set(b.dataset.v); atualizaSeg(); };
+}
+function atualizaSeg() {
+  const marca = (id, v) => [...$(id).children].forEach(b => b.classList.toggle("sel", b.dataset.v === v));
+  marca("tipoSeg", tipo); marca("pagSeg", pagamento); marca("origSeg", origem);
+  $("endBox").classList.toggle("oculto", tipo !== "E");
+  $("retiradaTxt").textContent = tipo === "R" ? (CONFIG.retiradaTexto || "") : "";
+  $("retiradaTxt").classList.toggle("oculto", tipo !== "R");
+  atualiza();
+}
+function mudar(k, d) {
+  carrinho[k] = Math.max(0, Math.min(99, (carrinho[k] || 0) + d));
+  if (!carrinho[k]) delete carrinho[k];
+  atualiza();
+}
+function itens() { return CONFIG.produtos.filter(p => carrinho[p.id]).map(p => ({ p, qtd: carrinho[p.id], sub: carrinho[p.id] * p.preco })); }
+function atualiza() {
+  document.querySelectorAll(".step").forEach(el => {
+    const q = carrinho[el.dataset.k] || 0;
+    el.querySelector("span").textContent = q;
+    el.querySelector("button").disabled = q === 0;
+    el.classList.toggle("on", q > 0);
+  });
+  const it = itens(), total = it.reduce((a, b) => a + b.sub, 0), qtd = it.reduce((a, b) => a + b.qtd, 0);
+  $("barTotal").textContent = brl(total);
+  $("barQtd").textContent = qtd ? `${qtd} pudi${qtd > 1 ? "ns" : "m"} no pedido` : "Nenhum pudim escolhido";
+  $("btnContinuar").disabled = !qtd;
+  $("resumo").innerHTML = it.map(i => `<div class="item"><span>${i.qtd}× ${esc(i.p.nome)}</span><b>${brl(i.sub)}</b></div>`).join("")
+    + `<div class="item tot"><span>Total</span><span>${brl(total)}</span></div>`
+    + (tipo === "E" ? `<p class="nota">Sem a taxa de entrega.</p>` : "");
+}
+function irPara(n) {
+  [1, 2, 3].forEach(k => $("passo" + k).classList.toggle("oculto", n !== k));
+  $("barra").classList.toggle("oculto", n !== 1);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function validar() {
+  let ok = true;
+  const erro = (id, cond, msg) => { const e = $(id); if (msg) e.textContent = msg; e.classList.toggle("show", cond); if (cond) ok = false; };
+  erro("e-data", !$("data").value, "Escolha o dia de entrega ou retirada");
+  erro("e-nome", $("nome").value.trim().length < 2);
+  erro("e-tel", $("tel").value.replace(/\D/g, "").length < 10);
+  erro("e-end", tipo === "E" && $("endereco").value.trim().length < 6);
+  if (!ok) { const f = document.querySelector(".erro.show"); f && f.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  return ok;
+}
+$("btnEnviar").addEventListener("click", async () => {
+  if (enviando || !validar()) return;
+  enviando = true;
+  $("falha").classList.remove("show");
+  $("btnEnviar").disabled = true; $("btnEnviar").textContent = "Enviando…";
+  const pedido = {
+    data: $("data").value, tipo, pagamento, canal: origem,
+    nome: $("nome").value.trim(), tel: $("tel").value.trim(),
+    endereco: tipo === "E" ? $("endereco").value.trim() : "", obs: $("obs").value.trim(),
+    itens: itens().map(i => ({ id: i.p.id, qtd: i.qtd })), site: $("site").value,
+  };
+  try {
+    const r = await fetch("/api/publico", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pedido) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.erro || "");
+    $("codigoOk").textContent = d.codigo;
+    const msg = encodeURIComponent(`Olá! Acabei de fazer o pedido ${d.codigo} pelo site 🍮`);
+    $("btnZap").href = `https://wa.me/${zapNum()}?text=${msg}`;
+    irPara(3);
+  } catch (err) {
+    const m = err && err.message;
+    $("falha").textContent = (m && m.length < 160 ? m : "Não conseguimos enviar agora.") + " Se continuar, fale com a gente no WhatsApp.";
+    $("falha").classList.add("show");
+    $("falha").scrollIntoView({ behavior: "smooth", block: "center" });
+  } finally {
+    enviando = false; $("btnEnviar").disabled = false; $("btnEnviar").textContent = "Enviar pedido";
+  }
+});
+function novoPedido() {
+  for (const k in carrinho) delete carrinho[k];
+  origem = ""; $("obs").value = "";
+  atualizaSeg(); irPara(1);
+  carregar(); // atualiza dias esgotados
+}
+carregar();
+</script>
+</body>
+</html>
