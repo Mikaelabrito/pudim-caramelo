@@ -35,7 +35,7 @@ function limparPedido(b, atual = {}) {
 function limparConfig(b, atual) {
   const lista = (v, max) => (Array.isArray(v) ? v : []).map(s => texto(s, 60)).filter(Boolean).slice(0, max);
   const c = { ...atual };
-  if (typeof b.aviso === "string") c.aviso = texto(b.aviso, 400);
+  if (typeof b.aviso === "string") c.aviso = b.aviso.replace(/\r/g, "").split("\n").map(l => texto(l, 200)).join("\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 600); // mantém as quebras de linha
   if (typeof b.pix === "string") c.pix = texto(b.pix, 80);
   if (b.metaPudins !== undefined) c.metaPudins = Math.floor(numero(b.metaPudins, 0, 1e6));
   if (b.metaValor !== undefined) c.metaValor = numero(b.metaValor, 0, 1e8);
