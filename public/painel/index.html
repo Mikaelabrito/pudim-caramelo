@@ -197,6 +197,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       <p class="nota">As metas de cada data (Natal, Ano Novo) ficam nos dias de entrega, acima.</p>
     </div>
 
+    <h2>Formas de pagamento</h2>
+    <div class="card"><label>Uma por linha (aparecem na página de pedidos)</label><textarea id="ajPag" style="min-height:70px"></textarea></div>
+
     <h2>Chave Pix</h2>
     <div class="card"><input id="ajPix" placeholder="Vai junto nas mensagens de confirmação e cobrança"></div>
 
@@ -695,6 +698,7 @@ function dAjustes() {
   $("ajMetaQ").value = config.metaPudins || "";
   $("ajMetaV").value = config.metaValor ? String(config.metaValor).replace(".", ",") : "";
   $("ajPix").value = config.pix || "";
+  $("ajPag").value = (config.pagamentos || []).join("\n");
   $("ajProd").innerHTML = config.produtos.map((p, k) => `<div class="g2" data-k="${k}" style="margin-bottom:8px">
     <div><label>${k === 0 ? "Nome" : ""}</label><input class="an" value="${esc(p.nome)}"></div>
     <div><label>${k === 0 ? "Preço (R$)" : ""}</label><input class="ap" inputmode="decimal" value="${String(p.preco).replace(".", ",")}"></div></div>`).join("");
@@ -706,6 +710,7 @@ $("ajSalvar").onclick = async () => {
   const produtos = config.produtos.map((p, k) => { const r = document.querySelector(`#ajProd [data-k="${k}"]`); return { id: p.id, nome: r.querySelector(".an").value.trim() || p.nome, preco: num(r.querySelector(".ap").value) }; });
   const corpo = {
     aviso: $("ajAviso").value.trim(), datas, produtos, pix: $("ajPix").value.trim(),
+    pagamentos: $("ajPag").value.split("\n").map(s => s.trim()).filter(Boolean),
     metaPudins: parseInt($("ajMetaQ").value) || 0, metaValor: num($("ajMetaV").value),
     sabores: $("ajSab").value.split("\n").map(s => s.trim()).filter(Boolean),
     categorias: $("ajCat").value.split("\n").map(s => s.trim()).filter(Boolean),

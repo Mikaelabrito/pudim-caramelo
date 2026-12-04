@@ -125,7 +125,7 @@ footer a{color:var(--caramelo);font-weight:700}
       <div class="erro" id="e-nome">Informe seu nome</div>
 
       <label for="tel">WhatsApp</label>
-      <input id="tel" maxlength="30" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000">
+      <input id="tel" maxlength="19" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000">
       <div class="erro" id="e-tel">Informe um telefone com DDD</div>
 
       <label>Forma de pagamento</label>
@@ -283,11 +283,30 @@ function validar() {
   const erro = (id, cond, msg) => { const e = $(id); if (msg) e.textContent = msg; e.classList.toggle("show", cond); if (cond) ok = false; };
   erro("e-data", !$("data").value, "Escolha o dia de entrega ou retirada");
   erro("e-nome", $("nome").value.trim().length < 2);
-  erro("e-tel", $("tel").value.replace(/\D/g, "").length < 10);
+  const nTel = $("tel").value.replace(/\D/g, "").length;
+  erro("e-tel", nTel < 10 || nTel > 11);
   erro("e-end", tipo === "E" && $("endereco").value.trim().length < 6);
   if (!ok) { const f = document.querySelector(".erro.show"); f && f.scrollIntoView({ behavior: "smooth", block: "center" }); }
   return ok;
 }
+/* máscara do WhatsApp: (61) 98253-3178 */
+function mascaraTel(v) {
+  let d = String(v).replace(/\D/g, "");
+  if (d.length > 11 && d.startsWith("55")) d = d.slice(2); // colou com +55
+  d = d.slice(0, 11);
+  if (!d) return "";
+  if (d.length <= 2) return "(" + d;
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+}
+$("tel").addEventListener("input", e => { e.target.value = mascaraTel(e.target.value); });
+$("tel").addEventListener("paste", e => {
+  e.preventDefault();
+  e.target.value = mascaraTel((e.clipboardData || window.clipboardData).getData("text"));
+  $("e-tel").classList.remove("show");
+});
+
 $("btnEnviar").addEventListener("click", async () => {
   if (enviando || !validar()) return;
   enviando = true;
