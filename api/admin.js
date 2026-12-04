@@ -39,6 +39,7 @@ function limparConfig(b, atual) {
   if (typeof b.pix === "string") c.pix = texto(b.pix, 80);
   if (b.metaPudins !== undefined) c.metaPudins = Math.floor(numero(b.metaPudins, 0, 1e6));
   if (b.metaValor !== undefined) c.metaValor = numero(b.metaValor, 0, 1e8);
+  if (Array.isArray(b.pagamentos) && lista(b.pagamentos, 10).length) c.pagamentos = lista(b.pagamentos, 10);
   if (Array.isArray(b.sabores)) c.sabores = lista(b.sabores, 20).length ? lista(b.sabores, 20) : ["Tradicional"];
   if (Array.isArray(b.categorias)) c.categorias = lista(b.categorias, 30).length ? lista(b.categorias, 30) : atual.categorias;
   if (Array.isArray(b.produtos)) {
