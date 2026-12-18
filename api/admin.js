@@ -21,6 +21,7 @@ function limparPedido(b, atual = {}) {
     codigo: atual.codigo,
     cliente: texto(b.cliente, 80), telefone: texto(b.telefone, 30),
     data: isoData(b.data) ? b.data : (atual.data || ""),
+    outraData: b.outraData !== undefined ? !!b.outraData : !!atual.outraData,
     tipo: b.tipo === "R" ? "R" : "E", endereco: texto(b.endereco, 300),
     pagamento: texto(b.pagamento, 30), obs: texto(b.obs, 300), canal: texto(b.canal, 40),
     itens, ajuste: numero(b.ajuste),
@@ -38,6 +39,7 @@ function limparConfig(b, atual) {
   if (typeof b.aviso === "string") c.aviso = b.aviso.replace(/\r/g, "").split("\n").map(l => texto(l, 200)).join("\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 600); // mantém as quebras de linha
   if (typeof b.pix === "string") c.pix = texto(b.pix, 80);
   if (b.metaPudins !== undefined) c.metaPudins = Math.floor(numero(b.metaPudins, 0, 1e6));
+  if (b.outraData !== undefined) c.outraData = !!b.outraData;
   if (b.metaValor !== undefined) c.metaValor = numero(b.metaValor, 0, 1e8);
   if (Array.isArray(b.pagamentos) && lista(b.pagamentos, 10).length) c.pagamentos = lista(b.pagamentos, 10);
   if (Array.isArray(b.sabores)) c.sabores = lista(b.sabores, 20).length ? lista(b.sabores, 20) : ["Tradicional"];

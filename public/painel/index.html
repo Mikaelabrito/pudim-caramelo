@@ -96,6 +96,31 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .login img{width:150px;height:150px;border-radius:50%}
 .diaaj{border:1px solid var(--li);border-radius:12px;padding:10px;margin-bottom:8px;background:#fffaf3}
 .chk{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;margin-top:8px}
+.mhero{margin-bottom:12px;padding:16px}
+.mhero .tt{font-family:Fraunces,serif;font-size:17px;color:var(--care);font-weight:700}
+.mval{margin-top:10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.mval b{font-size:32px;font-weight:800;color:var(--care);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.mval span{font-size:15px;color:var(--su);font-weight:700}
+.mbar{height:16px;background:#f3e6d3;border-radius:9px;overflow:hidden;display:flex;margin-top:10px}
+.mbar .e{background:var(--car)}
+.mbar .a{background:repeating-linear-gradient(45deg,#d9a066 0 6px,#e8bf91 6px 12px)}
+.mleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--su);font-weight:700;margin-top:8px}
+.mleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mfalta{margin-top:12px;background:var(--cre);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45}
+.mfalta.ok{background:var(--ok2);color:var(--ok);font-weight:700}
+.mmini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.mmini div{background:var(--cre);border-radius:10px;padding:8px;text-align:center}
+.mmini b{display:block;font-size:17px;color:var(--care)}
+.mmini span{font-size:11.5px;color:var(--su);font-weight:700}
+.mdias{margin-top:14px}
+.mdia{padding:7px 0;border-bottom:1px solid #f4e8d6}
+.mdia:last-child{border:0}
+.mdia .r1{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.mdia .r1 b{font-variant-numeric:tabular-nums}
+.mdia .sub{font-size:12px;color:var(--su);font-weight:700}
+.mdia .tr{height:6px;background:#f3e6d3;border-radius:4px;overflow:hidden;margin-top:5px}
+.mdia .tr div{height:100%;background:var(--car)}
+.mdia.passou{opacity:.6}
 </style>
 </head>
 <body>
@@ -188,13 +213,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <div id="ajDatas"></div>
     <button class="btn w" id="ajNovoDia" style="margin-bottom:6px">＋ Adicionar dia</button>
 
-    <h2>Metas</h2>
+    <label class="chk" style="margin:4px 0 6px"><input type="checkbox" id="ajOutra"> Mostrar a opção “Outra data” na página de pedidos</label>
+    <p class="nota" style="margin:0 0 8px">Com ela, a pessoa escolhe qualquer dia no calendário e o pedido chega marcado “📅 Outra data” para você confirmar se dá.</p>
+
+    <h2>Meta do mês</h2>
     <div class="card">
       <div class="g2">
         <div><label>Pudins no mês</label><input id="ajMetaQ" inputmode="numeric" placeholder="opcional"></div>
         <div><label>Faturamento no mês (R$)</label><input id="ajMetaV" inputmode="decimal" placeholder="opcional"></div>
       </div>
-      <p class="nota">As metas de cada data (Natal, Ano Novo) ficam nos dias de entrega, acima.</p>
+      <p class="nota">A meta do mês soma todos os pedidos do mês que não foram cancelados, de qualquer data. A meta de cada dia de entrega (acima) é opcional.</p>
     </div>
 
     <h2>Formas de pagamento</h2>
@@ -348,7 +376,7 @@ function cardPedido(p) {
   if (st === "novo" || st === "confirmado") principal += `<button class="btn sm ok" onclick="entregar('${id}')">✓ Entregue</button>`;
   return `<div class="card ped ${st}">
     <div class="h">
-      <div><div class="nm">${esc(p.cliente || "Sem nome")}</div><div class="cod">${esc(p.codigo || p._id)}${p.origem === "site" ? " · site" : ""}</div></div>
+      <div><div class="nm">${esc(p.cliente || "Sem nome")}</div><div class="cod">${esc(p.codigo || p._id)}${p.origem === "site" ? " · site" : ""}</div>${p.outraData ? `<span class="chip c-novo" style="text-transform:none;margin-top:4px">📅 Outra data${st === "novo" ? " · confirmar se dá" : ""}</span>` : ""}</div>
       <div style="text-align:right"><div class="tot">${brl(p.total)}</div>
         <span class="chip c-${st}">${STATUS_TXT[st]}</span>
         <span class="chip ${p.pago ? "c-pago" : "c-npago"}">${p.pago ? "Pago" : "A pagar"}</span></div>
@@ -372,22 +400,60 @@ function cardPedido(p) {
 function dMeta() {
   const ini = config.campIni, fim = config.campFim;
   const v = pedidos.filter(p => p.status !== "cancelado" && p.data >= ini && p.data <= fim);
+  const mv = Number(config.metaValor) || 0, mp = Number(config.metaPudins) || 0;
+  if (!mv) return dMetaSemValor(v);
+  const soma = l => l.reduce((a, p) => a + (p.total || 0), 0);
+  const fE = soma(v.filter(p => p.status === "entregue")), fA = soma(v.filter(p => p.status !== "entregue")), fat = fE + fA;
   const un = v.reduce((a, p) => a + qtdP(p), 0);
-  const fat = v.reduce((a, p) => a + (p.total || 0), 0);
-  const mp = Number(config.metaPudins) || 0, mv = Number(config.metaValor) || 0;
-  const barra = (x, m) => `<div style="height:10px;background:#f3e6d3;border-radius:6px;overflow:hidden;margin-top:5px"><div style="height:100%;width:${Math.min(100, m ? x / m * 100 : 0)}%;background:var(--car)"></div></div>`;
-  const linha = (rot, x, m, f) => `<div style="margin-top:8px"><div class="row" style="justify-content:space-between"><span style="font-weight:700">${rot}</span><span><b>${f(x)}</b>${m ? " de " + f(m) + " · " + Math.round(x / m * 100) + "%" : ""}</span></div>${m ? barra(x, m) : ""}</div>`;
+  const pct = fat / mv * 100, falta = Math.max(0, mv - fat);
+  const wE = Math.min(100, fE / mv * 100), wA = Math.min(100 - wE, fA / mv * 100);
+  const hoje = hojeISO();
+  const datas = (config.datas || []).filter(d => d.data >= ini && d.data <= fim); // só os dias da campanha (dezembro)
+  const prox = datas.filter(d => d.data >= hoje && !d.esgotado);
+  const msg = falta
+    ? `Faltam <b>${brl(falta)}</b> para bater a meta` + (prox.length ? `, cerca de <b>${brl(falta / prox.length)}</b> em cada um dos ${prox.length} dia${prox.length > 1 ? "s" : ""} de entrega que ainda ${prox.length > 1 ? "faltam" : "falta"}.` : ".")
+    : `🎉 Meta batida! Passou ${brl(fat - mv)} do objetivo.`;
+  const linhaDia = (nome, ps, extra = "", passou = false) => {
+    const val = soma(ps), q = ps.reduce((a, p) => a + qtdP(p), 0);
+    return `<div class="mdia ${passou ? "passou" : ""}"><div class="r1"><span style="font-weight:700">${nome}</span><b>${brl(val)}</b></div>
+      <div class="sub">${q} ${q === 1 ? "pudim" : "pudins"}${extra} · ${ps.length} pedido${ps.length === 1 ? "" : "s"}${val ? " · " + Math.round(val / mv * 100) + "% da meta" : ""}</div>
+      <div class="tr"><div style="width:${Math.min(100, val / mv * 100)}%"></div></div></div>`;
+  };
+  const linhas = datas.map(d => {
+    const ps = v.filter(p => p.data === d.data), q = ps.reduce((a, p) => a + qtdP(p), 0);
+    const cap = Number(d.cap) || 0, cheio = d.esgotado || (cap && q >= cap), md = Number(d.metaValor) || 0;
+    return linhaDia(esc(d.nome), ps, `${cap ? " de " + cap : ""}${cheio ? " · esgotado" : ""}${md ? " · meta do dia " + brl(md) : ""}`, d.data < hoje);
+  });
+  const fora = v.filter(p => !datas.some(d => d.data === p.data));
+  if (fora.length) linhas.push(linhaDia("Outras datas", fora));
+  $("metaBox").innerHTML = `<div class="card mhero">
+    <div class="row" style="justify-content:space-between"><span class="tt">🎯 Meta de ${nomeCampanha()}</span><span class="chip ${pct >= 100 ? "c-entregue" : "c-confirmado"}" style="text-transform:none;font-size:13px">${Math.round(pct)}%</span></div>
+    <div class="mval"><b>${brl(fat)}</b><span>de ${brl(mv)}</span></div>
+    <div class="mbar"><div class="e" style="width:${wE}%"></div><div class="a" style="width:${wA}%"></div></div>
+    <div class="mleg"><span><i style="background:var(--car)"></i>Entregue ${brl(fE)}</span><span><i style="background:repeating-linear-gradient(45deg,#d9a066 0 3px,#e8bf91 3px 6px)"></i>A entregar ${brl(fA)}</span></div>
+    <div class="mfalta ${falta ? "" : "ok"}">${msg}</div>
+    <div class="mmini"><div><b>${v.length}</b><span>pedidos</span></div><div><b>${un}${mp ? "<small style='font-size:12px;color:var(--su)'>/" + mp + "</small>" : ""}</b><span>pudins</span></div><div><b>${brl(v.length ? fat / v.length : 0).replace(",00", "")}</b><span>ticket médio</span></div></div>
+    ${linhas.length ? `<div class="mdias">${linhas.join("")}</div>` : ""}
+    <p class="nota" style="margin-top:8px">Conta todos os pedidos de ${nomeCampanha()} que não foram cancelados, de qualquer data (não só Natal e Ano Novo). A meta muda em Ajustes.</p></div>`;
+}
+function nomeCampanha() {
+  const ini = config.campIni || "", fim = config.campFim || "";
+  const MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  return ini.slice(0, 7) === fim.slice(0, 7) && ini ? MES[Number(ini.slice(5, 7)) - 1] : "campanha";
+}
+// Sem meta de faturamento: mostra só pudins e os dias, como antes.
+function dMetaSemValor(v) {
+  const un = v.reduce((a, p) => a + qtdP(p), 0);
+  const mp = Number(config.metaPudins) || 0;
   const datas = config.datas || [];
-  const metasDia = datas.filter(d => Number(d.metaValor) > 0);
-  const linhasDia = metasDia.map(d => linha(esc(d.nome), v.filter(p => p.data === d.data).reduce((a, p) => a + (p.total || 0), 0), Number(d.metaValor), brl)).join("");
   const chips = datas.map(d => {
     const q = v.filter(p => p.data === d.data).reduce((a, p) => a + qtdP(p), 0);
     const cap = Number(d.cap) || 0, cheio = d.esgotado || (cap && q >= cap);
     return `<span class="chip ${cheio ? "c-cancelado" : q ? "c-confirmado" : "c-npago"}" style="text-transform:none;margin:6px 4px 0 0">${esc(d.data.slice(8))}/${esc(d.data.slice(5, 7))}: ${q}${cap ? "/" + cap : ""}${cheio ? " · esgotado" : ""}</span>`;
   }).join("");
   $("metaBox").innerHTML = `<div class="card" style="margin-bottom:12px">
-    <div class="row" style="justify-content:space-between"><b style="font-family:Fraunces,serif;font-size:17px;color:var(--care)">🎯 Metas</b>${mp || mv || metasDia.length ? "" : `<button class="btn sm" onclick="aba='ajustes';desenhar()">Definir meta</button>`}</div>
-    ${linhasDia}${linha("Total da campanha · pudins", un, mp, x => x)}${linha("Total da campanha · faturamento", fat, mv, brl)}
+    <div class="row" style="justify-content:space-between"><b style="font-family:Fraunces,serif;font-size:17px;color:var(--care)">🎯 Metas</b><button class="btn sm" onclick="aba='ajustes';desenhar()">Definir meta</button></div>
+    <div style="margin-top:8px"><span style="font-weight:700">Pudins na campanha:</span> <b>${un}</b>${mp ? " de " + mp : ""}</div>
     <div style="margin-top:4px">${chips}</div>
     <p class="nota" style="margin-top:6px">Pudins por dia de entrega${datas.some(d => d.cap) ? " / capacidade" : ""}.</p></div>`;
 }
@@ -695,6 +761,7 @@ function dAjustes() {
   ajDesenhado = true;
   $("ajAviso").value = config.aviso || "";
   ajDatas = (config.datas || []).map(d => ({ ...d })); desenharDatas();
+  $("ajOutra").checked = config.outraData !== false;
   $("ajMetaQ").value = config.metaPudins || "";
   $("ajMetaV").value = config.metaValor ? String(config.metaValor).replace(".", ",") : "";
   $("ajPix").value = config.pix || "";
@@ -711,7 +778,7 @@ $("ajSalvar").onclick = async () => {
   const corpo = {
     aviso: $("ajAviso").value.trim(), datas, produtos, pix: $("ajPix").value.trim(),
     pagamentos: $("ajPag").value.split("\n").map(s => s.trim()).filter(Boolean),
-    metaPudins: parseInt($("ajMetaQ").value) || 0, metaValor: num($("ajMetaV").value),
+    metaPudins: parseInt($("ajMetaQ").value) || 0, metaValor: num($("ajMetaV").value), outraData: $("ajOutra").checked,
     sabores: $("ajSab").value.split("\n").map(s => s.trim()).filter(Boolean),
     categorias: $("ajCat").value.split("\n").map(s => s.trim()).filter(Boolean),
   };

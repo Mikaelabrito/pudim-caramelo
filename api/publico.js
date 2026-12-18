@@ -37,6 +37,7 @@ export default async function handler(req, res) {
         pagamentos: config.pagamentos, origens: config.origens,
         produtos: config.produtos.map(({ id, nome, preco, serve, desc }) => ({ id, nome, preco, serve, desc })),
         datas: diasPublicos(config, vendidos),
+        outraData: config.outraData !== false,
       });
     }
 
@@ -45,11 +46,19 @@ export default async function handler(req, res) {
     const b = req.body && typeof req.body === "object" ? req.body : {};
     if (b.site) return enviar(res, 200, { codigo: "PD-OK" }); // campo-isca contra robôs
 
-    const dia = config.datas.find(d => d.data === b.data && isoData(b.data));
     const hoje = hojeSP();
-    if (!dia || hoje >= dia.data) return enviar(res, 400, { erro: "Escolha um dia de entrega válido." });
-    if (hoje > dia.ate) return enviar(res, 400, { erro: "Os pedidos para esse dia já foram encerrados. Escolha outro dia." });
-    if (dia.esgotado) return enviar(res, 400, { erro: "Esse dia já está esgotado. Escolha outro dia." });
+    // "Outra data": qualquer dia de hoje até um ano à frente; fica a confirmar pelo WhatsApp.
+    const outra = b.outraData === true && config.outraData !== false;
+    let dia = null;
+    if (outra) {
+      const limite = hojeSP(new Date(Date.now() + 366 * 864e5));
+      if (!isoData(b.data) || b.data < hoje || b.data > limite) return enviar(res, 400, { erro: "Escolha no calendário um dia de hoje em diante." });
+    } else {
+      dia = config.datas.find(d => d.data === b.data && isoData(b.data));
+      if (!dia || hoje >= dia.data) return enviar(res, 400, { erro: "Escolha um dia de entrega válido." });
+      if (hoje > dia.ate) return enviar(res, 400, { erro: "Os pedidos para esse dia já foram encerrados. Escolha outro dia." });
+      if (dia.esgotado) return enviar(res, 400, { erro: "Esse dia já está esgotado. Escolha outro dia." });
+    }
 
     const tipo = b.tipo === "R" ? "R" : "E";
     const cliente = texto(b.nome, 80), telefone = texto(b.tel, 30), endereco = tipo === "E" ? texto(b.endereco, 300) : "";
@@ -68,7 +77,7 @@ export default async function handler(req, res) {
     }
     if (!itens.length) return enviar(res, 400, { erro: "Escolha pelo menos um pudim." });
 
-    if (dia.cap > 0) {
+    if (dia && dia.cap > 0) {
       const vendidos = (await vendidosPorDia(db))[dia.data] || 0;
       const pedindo = itens.reduce((s, i) => s + i.qtd, 0);
       if (vendidos + pedindo > dia.cap) {
@@ -78,7 +87,7 @@ export default async function handler(req, res) {
     }
 
     const pedido = {
-      cliente, telefone, data: dia.data, tipo, endereco, pagamento, obs, canal, itens,
+      cliente, telefone, data: outra ? b.data : dia.data, outraData: outra, tipo, endereco, pagamento, obs, canal, itens,
       ajuste: 0, total: itens.reduce((s, i) => s + i.qtd * i.preco, 0),
       pago: false, status: "novo", entregueEm: null, criadoEm: new Date().toISOString(), origem: "site",
     };
