@@ -58,6 +58,8 @@ textarea{min-height:70px;resize:vertical}
 .resumo .item{display:flex;justify-content:space-between;font-size:15px;padding:5px 0}
 .resumo .tot{border-top:1px dashed var(--linha);margin-top:8px;padding-top:10px;font-weight:800;font-size:18px}
 .nota{font-size:12.5px;color:var(--suave);margin-top:8px;line-height:1.4}
+.outraBox{margin-top:10px}
+.aviso-data{margin-top:10px;background:#fff3e2;border:1px solid #f0cf9f;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.4;color:var(--caramelo-esc)}
 .barra{position:fixed;left:0;right:0;bottom:0;background:rgba(255,248,238,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linha);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
 .barra .in{max-width:520px;margin:0 auto;display:flex;gap:12px;align-items:center}
 .barra .info{flex:1;line-height:1.15}
@@ -103,7 +105,11 @@ footer a{color:var(--caramelo);font-weight:700}
     <div class="card">
       <label for="data">Dia de entrega ou retirada</label>
       <select id="data"></select>
-      <p class="nota" id="outroDia"></p>
+      <div class="outraBox oculto" id="outraBox">
+        <label for="dataOutra">Qual dia você precisa?</label>
+        <input type="date" id="dataOutra">
+        <div class="aviso-data">💛 Que bom que quer um pudim nosso nesse dia! Como é uma data fora da nossa agenda, a gente confirma pelo WhatsApp se consegue preparar e entregar, tá? Seu pedido só fica garantido depois dessa confirmação.</div>
+      </div>
       <div class="erro" id="e-data"></div>
 
       <label>Como prefere receber?</label>
@@ -224,12 +230,20 @@ function render() {
   const hoje = CONFIG.hoje;
   const futuras = CONFIG.datas.filter(x => hoje < x.data);
   const abertas = futuras.filter(x => !x.esgotado && hoje <= x.ate);
-  $("data").innerHTML = `<option value="">${abertas.length ? "Escolha o dia" : "Pedidos encerrados no momento"}</option>` + futuras.map(x => {
+  const sel = $("data").value;
+  $("data").innerHTML = `<option value="">${abertas.length || CONFIG.outraData ? "Escolha o dia" : "Pedidos encerrados no momento"}</option>` + futuras.map(x => {
     const enc = hoje > x.ate;
     return `<option value="${esc(x.data)}" ${x.esgotado || enc ? "disabled" : ""}>${esc(x.nome)}${x.esgotado ? " — esgotado" : enc ? " — pedidos encerrados" : x.mostrarPrazo ? " — peça até " + curto(x.ate) : ""}</option>`;
-  }).join("");
-  const txtOutro = encodeURIComponent("Olá! Queria encomendar pudim para outra data. Dá pra combinar?");
-  $("outroDia").innerHTML = `Precisa em outro dia? <a href="https://wa.me/${zapNum()}?text=${txtOutro}" target="_blank" rel="noopener" style="color:var(--caramelo);font-weight:800">Fale com a gente</a> pra combinar.`;
+  }).join("") + (CONFIG.outraData ? `<option value="outra">📅 Outra data…</option>` : "");
+  if (sel && [...$("data").options].some(o => o.value === sel && !o.disabled)) $("data").value = sel;
+  $("dataOutra").min = hoje;
+  $("data").onchange = () => {
+    const outra = $("data").value === "outra";
+    $("outraBox").classList.toggle("oculto", !outra);
+    $("e-data").classList.remove("show");
+    if (outra) $("dataOutra").focus();
+  };
+  $("outraBox").classList.toggle("oculto", $("data").value !== "outra");
 
   seg("tipoSeg", [["E", "🛵 Entrega"], ["R", "🏠 Retirar"]], v => tipo = v);
   seg("pagSeg", CONFIG.pagamentos.map(p => [p, p]), v => pagamento = v);
@@ -281,7 +295,10 @@ function irPara(n) {
 function validar() {
   let ok = true;
   const erro = (id, cond, msg) => { const e = $(id); if (msg) e.textContent = msg; e.classList.toggle("show", cond); if (cond) ok = false; };
-  erro("e-data", !$("data").value, "Escolha o dia de entrega ou retirada");
+  if (ehOutra()) {
+    const d = $("dataOutra").value;
+    erro("e-data", !d || d < CONFIG.hoje, !d ? "Escolha no calendário o dia que você precisa" : "Escolha hoje ou uma data futura");
+  } else erro("e-data", !$("data").value, "Escolha o dia de entrega ou retirada");
   erro("e-nome", $("nome").value.trim().length < 2);
   const nTel = $("tel").value.replace(/\D/g, "").length;
   erro("e-tel", nTel < 10 || nTel > 11);
@@ -289,6 +306,8 @@ function validar() {
   if (!ok) { const f = document.querySelector(".erro.show"); f && f.scrollIntoView({ behavior: "smooth", block: "center" }); }
   return ok;
 }
+const ehOutra = () => $("data").value === "outra";
+const dataEscolhida = () => (ehOutra() ? $("dataOutra").value : $("data").value);
 /* máscara do WhatsApp: (61) 98253-3178 */
 function mascaraTel(v) {
   let d = String(v).replace(/\D/g, "");
@@ -313,7 +332,7 @@ $("btnEnviar").addEventListener("click", async () => {
   $("falha").classList.remove("show");
   $("btnEnviar").disabled = true; $("btnEnviar").textContent = "Enviando…";
   const pedido = {
-    data: $("data").value, tipo, pagamento, canal: origem,
+    data: dataEscolhida(), outraData: ehOutra(), tipo, pagamento, canal: origem,
     nome: $("nome").value.trim(), tel: $("tel").value.trim(),
     endereco: tipo === "E" ? $("endereco").value.trim() : "", obs: $("obs").value.trim(),
     itens: itens().map(i => ({ id: i.p.id, qtd: i.qtd })), site: $("site").value,
@@ -323,7 +342,7 @@ $("btnEnviar").addEventListener("click", async () => {
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.erro || "");
     $("codigoOk").textContent = d.codigo;
-    const msg = encodeURIComponent(`Olá! Acabei de fazer o pedido ${d.codigo} pelo site 🍮`);
+    const msg = encodeURIComponent(`Olá! Acabei de fazer o pedido ${d.codigo} pelo site 🍮${pedido.outraData ? ` É para outra data (${pedido.data.split("-").reverse().join("/")}), vocês conseguem?` : ""}`);
     $("btnZap").href = `https://wa.me/${zapNum()}?text=${msg}`;
     irPara(3);
   } catch (err) {

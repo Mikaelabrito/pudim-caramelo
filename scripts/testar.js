@@ -79,6 +79,22 @@ const antes = cols.pedidos.docs.size;
 r = await chamar(publico, { method: "POST", body: { ...base, site: "spam" } });
 assert.equal(cols.pedidos.docs.size, antes);
 
+// 5b. "Outra data": qualquer dia de hoje em diante, sem checar capacidade; fica marcado
+const outroDia = amanhaMais(20);
+r = await chamar(publico);
+assert.equal(r.dados.outraData, true);
+r = await chamar(publico, { method: "POST", body: { ...base, data: outroDia, outraData: true } });
+assert.equal(r.status, 200, JSON.stringify(r.dados));
+assert.equal(cols.pedidos.docs.get(r.dados.codigo).outraData, true);
+assert.equal(cols.pedidos.docs.get(r.dados.codigo).data, outroDia);
+cols.pedidos.docs.delete(r.dados.codigo);
+r = await chamar(publico, { method: "POST", body: { ...base, data: amanhaMais(-2), outraData: true } });
+assert.equal(r.status, 400); assert.ok(r.dados.erro.includes("hoje em diante"));
+r = await chamar(publico, { method: "POST", body: { ...base, data: outroDia } }); // sem a marca, só dias da agenda
+assert.equal(r.status, 400); assert.ok(r.dados.erro.includes("válido"));
+r = await chamar(publico, { method: "POST", body: { ...base, data: diaA, outraData: true, itens: [{ id: "1L", qtd: 9 }] } }); // dia lotado, mas outra data não usa capacidade
+assert.equal(r.status, 200); cols.pedidos.docs.delete(r.dados.codigo);
+
 // 6. painel exige login
 r = await chamar(admin, { query: { r: "tudo" } });
 assert.equal(r.status, 401);
@@ -107,6 +123,13 @@ assert.ok(!cols.pedidos.docs.has(cod2));
 r = await chamar(admin, { method: "POST", query: { r: "gasto" }, body: { data: diaA, valor: 42.5, descricao: "Leite condensado", categoria: "Ingredientes" }, cookie });
 assert.equal(r.status, 200);
 r = await chamar(admin, { method: "PUT", query: { r: "config" }, body: { pix: "chave", aviso: "Oi", datas: [{ data: diaB, nome: "B", ate: diaB, cap: "3" }] }, cookie });
-assert.equal(r.status, 200); assert.equal(r.dados.config.datas.length, 1); assert.equal(r.dados.config.datas[0].cap, 3); assert.equal(r.dados.config.produtos.length, 3);
+assert.equal(r.status, 200); assert.equal(r.dados.config.datas.length, 1); assert.equal(r.dados.config.outraData, true); assert.equal(r.dados.config.datas[0].cap, 3); assert.equal(r.dados.config.produtos.length, 3);
+
+r = await chamar(admin, { method: "PUT", query: { r: "config" }, body: { outraData: false }, cookie });
+assert.equal(r.dados.config.outraData, false);
+r = await chamar(publico);
+assert.equal(r.dados.outraData, false);
+r = await chamar(publico, { method: "POST", body: { ...base, data: outroDia, outraData: true } });
+assert.equal(r.status, 400, "outra data desligada");
 
 console.log("✓ Todos os testes passaram");
