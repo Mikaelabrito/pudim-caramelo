@@ -472,13 +472,13 @@ function msgTextos(p) {
   const dia = diaBR(p.data).split(" ·")[0];
   const pix = config.pix ? `\n\nChave Pix: ${config.pix}` : "";
   const taxa = p.tipo === "E" && !p.ajuste ? " + taxa de entrega" : "";
-  const ig = config.instagram ? ` Postando, marca o @${config.instagram} que a gente reposta 💛` : "";
+  const ig = config.instagram ? ` Postando, marca o @${config.instagram} que a gente reposta 🤎` : "";
   return [
-    ["✅ Confirmar pedido", `Oi, ${nome}! Seu pedido ${p.codigo || ""} está confirmado 🍮\n\n${its}\nTotal: ${brl(p.total)}${taxa}\n${p.tipo === "E" ? "Entrega" : "Retirada"}: ${dia}${pix}\n\nAgradecemos a confiança! 💛`],
-    ["💰 Cobrar pagamento", `Oi, ${nome}! Passando pra lembrar do pagamento do pedido ${p.codigo || ""}: ${brl(p.total)}.${pix}\n\nQualquer dúvida é só chamar 💛`],
+    ["✅ Confirmar pedido", `Oi, ${nome}! Seu pedido ${p.codigo || ""} está confirmado 🍮\n\n${its}\nTotal: ${brl(p.total)}${taxa}\n${p.tipo === "E" ? "Entrega" : "Retirada"}: ${dia}${pix}\n\nAgradecemos a confiança! 🤎`],
+    ["💰 Cobrar pagamento", `Oi, ${nome}! Passando pra lembrar do pagamento do pedido ${p.codigo || ""}: ${brl(p.total)}.${pix}\n\nQualquer dúvida é só chamar 🤎`],
     ["⏰ Lembrete da véspera", `Oi, ${nome}! Amanhã (${dia}) é o dia do seu pudim 🍮 ${p.tipo === "E" ? "Vamos entregar no endereço combinado. Vai ter alguém pra receber?" : "Qual horário fica melhor pra você retirar?"}`],
     [p.tipo === "E" ? "🛵 Saiu para entrega" : "🏠 Pronto para retirar", p.tipo === "E" ? `Oi, ${nome}! Seu pudim acabou de sair pra entrega 🛵🍮 Assim que chegar, guarde na geladeira.` : `Oi, ${nome}! Seu pudim está prontinho pra retirada 🍮`],
-    ["💛 Pós-venda", `Oi, ${nome}! E aí, o pudim fez sucesso? 😄 Se puder, manda uma foto ou um comentário — ajuda demais a gente!${ig}`],
+    ["🤎 Pós-venda", `Oi, ${nome}! E aí, o pudim fez sucesso? 😄 Se puder, manda uma foto ou um comentário — ajuda demais a gente!${ig}`],
   ];
 }
 function mensagens(id) {
