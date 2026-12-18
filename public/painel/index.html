@@ -112,15 +112,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .mmini div{background:var(--cre);border-radius:10px;padding:8px;text-align:center}
 .mmini b{display:block;font-size:17px;color:var(--care)}
 .mmini span{font-size:11.5px;color:var(--su);font-weight:700}
-.mdias{margin-top:14px}
-.mdia{padding:7px 0;border-bottom:1px solid #f4e8d6}
-.mdia:last-child{border:0}
-.mdia .r1{display:flex;justify-content:space-between;gap:8px;font-size:14px}
-.mdia .r1 b{font-variant-numeric:tabular-nums}
-.mdia .sub{font-size:12px;color:var(--su);font-weight:700}
-.mdia .tr{height:6px;background:#f3e6d3;border-radius:4px;overflow:hidden;margin-top:5px}
-.mdia .tr div{height:100%;background:var(--car)}
-.mdia.passou{opacity:.6}
 </style>
 </head>
 <body>
@@ -413,19 +404,6 @@ function dMeta() {
   const msg = falta
     ? `Faltam <b>${brl(falta)}</b> para bater a meta` + (prox.length ? `, cerca de <b>${brl(falta / prox.length)}</b> em cada um dos ${prox.length} dia${prox.length > 1 ? "s" : ""} de entrega que ainda ${prox.length > 1 ? "faltam" : "falta"}.` : ".")
     : `🎉 Meta batida! Passou ${brl(fat - mv)} do objetivo.`;
-  const linhaDia = (nome, ps, extra = "", passou = false) => {
-    const val = soma(ps), q = ps.reduce((a, p) => a + qtdP(p), 0);
-    return `<div class="mdia ${passou ? "passou" : ""}"><div class="r1"><span style="font-weight:700">${nome}</span><b>${brl(val)}</b></div>
-      <div class="sub">${q} ${q === 1 ? "pudim" : "pudins"}${extra} · ${ps.length} pedido${ps.length === 1 ? "" : "s"}${val ? " · " + Math.round(val / mv * 100) + "% da meta" : ""}</div>
-      <div class="tr"><div style="width:${Math.min(100, val / mv * 100)}%"></div></div></div>`;
-  };
-  const linhas = datas.map(d => {
-    const ps = v.filter(p => p.data === d.data), q = ps.reduce((a, p) => a + qtdP(p), 0);
-    const cap = Number(d.cap) || 0, cheio = d.esgotado || (cap && q >= cap), md = Number(d.metaValor) || 0;
-    return linhaDia(esc(d.nome), ps, `${cap ? " de " + cap : ""}${cheio ? " · esgotado" : ""}${md ? " · meta do dia " + brl(md) : ""}`, d.data < hoje);
-  });
-  const fora = v.filter(p => !datas.some(d => d.data === p.data));
-  if (fora.length) linhas.push(linhaDia("Outras datas", fora));
   $("metaBox").innerHTML = `<div class="card mhero">
     <div class="row" style="justify-content:space-between"><span class="tt">🎯 Meta de ${nomeCampanha()}</span><span class="chip ${pct >= 100 ? "c-entregue" : "c-confirmado"}" style="text-transform:none;font-size:13px">${Math.round(pct)}%</span></div>
     <div class="mval"><b>${brl(fat)}</b><span>de ${brl(mv)}</span></div>
@@ -433,7 +411,6 @@ function dMeta() {
     <div class="mleg"><span><i style="background:var(--car)"></i>Entregue ${brl(fE)}</span><span><i style="background:repeating-linear-gradient(45deg,#d9a066 0 3px,#e8bf91 3px 6px)"></i>A entregar ${brl(fA)}</span></div>
     <div class="mfalta ${falta ? "" : "ok"}">${msg}</div>
     <div class="mmini"><div><b>${v.length}</b><span>pedidos</span></div><div><b>${un}${mp ? "<small style='font-size:12px;color:var(--su)'>/" + mp + "</small>" : ""}</b><span>pudins</span></div><div><b>${brl(v.length ? fat / v.length : 0).replace(",00", "")}</b><span>ticket médio</span></div></div>
-    ${linhas.length ? `<div class="mdias">${linhas.join("")}</div>` : ""}
     <p class="nota" style="margin-top:8px">Conta todos os pedidos de ${nomeCampanha()} que não foram cancelados, de qualquer data (não só Natal e Ano Novo). A meta muda em Ajustes.</p></div>`;
 }
 function nomeCampanha() {
