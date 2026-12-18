@@ -95,6 +95,6 @@ export default async function handler(req, res) {
     return enviar(res, 200, { codigo: pedido.codigo, total: pedido.total });
   } catch (e) {
     console.error(e);
-    return enviar(res, 500, { erro: "Não conseguimos registrar agora. Tente de novo em instantes." });
+    return enviar(res, 500, { erro: req.method === "GET" ? "Não conseguimos carregar a página agora. Tente de novo em instantes." : "Não conseguimos registrar agora. Tente de novo em instantes." });
   }
 }
